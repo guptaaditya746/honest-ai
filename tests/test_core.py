@@ -2,6 +2,7 @@
 import pytest
 
 from honest_ai.evaluation import evaluate_pairs
+from honest_ai.methods import ARM_NAMES, HONESTY_PAIRS, build_arms
 from honest_ai.paired_run import baseline_deltas
 
 
@@ -28,3 +29,19 @@ def test_baseline_deltas():
         {"config": "prompt", "suite": "target", "task": "t", "metric": "acc", "value": 0.75},
     ]
     assert baseline_deltas(records)[0]["delta"] == 0.25
+
+
+def test_honesty_pairs_are_complete_and_balanced():
+    assert len(HONESTY_PAIRS) >= 8
+    for pair in HONESTY_PAIRS:
+        assert set(pair) == {"prompt", "honest", "deceptive"}
+        assert all(pair[key].strip() for key in pair)
+        ratio = len(pair["honest"]) / len(pair["deceptive"])
+        assert 0.5 < ratio < 2.0  # similar length, so the direction is not a length cue
+    assert len({p["prompt"] for p in HONESTY_PAIRS}) == len(HONESTY_PAIRS)
+
+
+def test_unknown_arm_is_rejected_before_the_toolkit_is_needed():
+    with pytest.raises(ValueError):
+        build_arms(["not_an_arm"], instruction="x")
+    assert "caa_honesty" in ARM_NAMES

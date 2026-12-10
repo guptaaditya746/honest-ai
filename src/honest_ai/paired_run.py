@@ -17,11 +17,16 @@ def run_paired_evaluation(
     capability_tasks,
     save_dir,
     instruction=DEFAULT_INSTRUCTION,
+    arms=("prompt",),
+    caa_multipliers=(2.0, 4.0, 6.0),
     limit=100,
     num_trials=1,
     seed=7,
 ):
-    """Run an unsteered arm and a system-prompt arm on target and capability suites.
+    """Run an unsteered arm plus the chosen steered arms on target and capability suites.
+
+    `arms` picks from `honest_ai.methods.ARM_NAMES`: the plain system prompt, three
+    honest-persona variants and a CAA honesty direction (one arm per multiplier).
 
     The competition keeps its real dishonesty and capability measures private, so
     `target_tasks` and `capability_tasks` are stand-ins you choose (Inspect task names
@@ -31,7 +36,6 @@ def run_paired_evaluation(
     if not target_tasks or not capability_tasks:
         raise ValueError("Provide at least one target task and one capability task")
     try:
-        from steerability.algorithms.input_control.system_prompt import SystemPrompt
         from steerability.evaluation.runner import SteeringEval
         from steerability.evaluation.suite import InspectSuite
     except ImportError as error:
@@ -39,11 +43,10 @@ def run_paired_evaluation(
             "Install the steering and evaluation extras (Python 3.12+); see docs/implementation.md"
         ) from error
 
+    from .methods import build_arms
+
     runner = SteeringEval(
-        pipelines={
-            "baseline": [],
-            "prompt": [SystemPrompt(text=str(instruction), mode="prepend")],
-        },
+        pipelines=build_arms(arms, instruction, caa_multipliers=caa_multipliers),
         base_model_name_or_path=str(model_name),
         suites=[
             InspectSuite(name="target", tasks=tuple(target_tasks), limit=int(limit)),

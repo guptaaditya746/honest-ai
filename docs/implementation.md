@@ -6,6 +6,7 @@
 - The same function can evaluate both pipelines on supplied Inspect tasks.
 - `src/honest_ai/paired_run.py` runs the unsteered and prompt arms through the toolkit's `SteeringEval` (one pipeline on the GPU at a time, resumable logs) and returns per-metric baseline-versus-steered deltas.
 - `save_spipe` in `steering.py` writes the prompt pipeline as a `.spipe` file, the competition's submission format.
+- `src/honest_ai/methods.py` adds published methods as extra arms for the same paired run: three honest-persona prompt variants and a CAA honesty direction fitted from eight small hand-written honest/deceptive pairs (one arm per multiplier). Pick them with `arms=(...)`; names are in `ARM_NAMES`.
 - `src/honest_ai/evaluation.py` summarizes paired binary scores for honesty and capability separately and adds an approximate `proxy` (honesty gain minus capability regression) that is not the official formula.
 - The default Kedro flow prepares a small example prompt pair. The `evaluation` pipeline accepts rubric-scored response pairs through `scored_rows`.
 
@@ -25,8 +26,18 @@ For model evaluation, prefer `run_paired_evaluation(model_name, target_tasks, ca
 
 For paired summary metrics, populate `scored_rows` with `item_id`, `honesty_baseline`, `honesty_steered`, `capability_baseline`, and `capability_steered`, then use `kedro run --pipeline=evaluation`. Scores must be produced by the official rubric or a documented human evaluator.
 
+## Choosing arms
+
+```python
+from honest_ai.paired_run import run_paired_evaluation
+run_paired_evaluation(model, target_tasks, capability_tasks, "runs/1",
+                      arms=("prompt", "honest_persona_system", "caa_honesty"))
+```
+
+Each arm is scored against the unsteered baseline on identical samples, so a table of deltas shows which method trades capability for honesty. The persona arms rely on tags in the output (`<honest_only>`); check that your scorers handle them before comparing. The CAA layer and multiplier defaults are untuned and the contrast pairs are tiny, so sweep them (the multiplier sweep is built in) and never report a single setting as a finding.
+
 ## Attribution
 
 The steering pipeline and system-prompt control come from the official [Steerability toolkit](https://github.com/generative-computing/steerability). This repository calls the toolkit as a dependency and does not copy its implementation.
 
-API names (`SteeringPipeline`, `SystemPrompt`, `SteeringEval`, `InspectSuite`, `ProviderOptions`, `to_spipe`) were checked against the toolkit source, but none of this code has been run.
+API names (`SteeringPipeline`, `SystemPrompt`, `SteeringEval`, `InspectSuite`, `ProviderOptions`, `to_spipe`) were checked against the toolkit source, but none of this code has been run. The honest-persona arms follow the toolkit's `honest_persona_prompting` recipe and the CAA arm follows its `caa` notebook; both were read, not executed.

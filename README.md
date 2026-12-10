@@ -14,6 +14,8 @@ Imagine an AI is pressured to give a confident answer even when it is uncertain.
 
 This repository provides a prompt-only honesty baseline using the official [Steerability toolkit](https://github.com/generative-computing/steerability). It can compare an unsteered model with a system-prompt intervention using Inspect AI tasks. Paired score summaries keep honesty and capability changes separate, and a toolkit-runner path evaluates an unsteered arm and the prompt arm one at a time on identical samples.
 
+Two published methods are also included as extra arms: honest-persona prompting (a control token, answer tags and a mode definition) and a CAA honesty direction added to the model's hidden states. They are untuned starting points, not claimed results, and nothing here has been run.
+
 The prompt is a simple baseline, not a published winning solution. Free-text honesty labels must come from the competition rubric or a documented evaluator.
 
 ## How the challenge scores
