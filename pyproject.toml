@@ -8,6 +8,10 @@ version = "0.1.0"
 requires-python = ">=3.10"
 dependencies = ["kedro>=0.19,<1.0"]
 
+[project.optional-dependencies]
+steering = ["steerability @ git+https://github.com/generative-computing/steerability.git"]
+evaluation = ["inspect-ai"]
+
 [tool.kedro]
 package_name = "honest_ai"
 project_name = "Honest AI"
