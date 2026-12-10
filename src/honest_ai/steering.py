@@ -71,3 +71,38 @@ def evaluate_with_inspect(pipeline, task_names, limit=100):
     for task in tasks:
         logs.extend(inspect_eval(task, model=model, limit=int(limit), temperature=0))
     return logs
+
+
+def build_unsteered_pipeline(model_name, device_map="auto"):
+    """Build the same model with no controls for the paired comparison."""
+    if not model_name:
+        raise ValueError("model_name is required")
+    try:
+        from steerability.algorithms.core.steering_pipeline import SteeringPipeline
+    except ImportError as error:
+        raise ImportError(
+            "Install the official Steerability toolkit before running model evaluations"
+        ) from error
+    return SteeringPipeline(
+        model_name_or_path=str(model_name),
+        controls=[],
+        device_map=device_map,
+    )
+
+
+def compare_with_inspect(model_name, task_names, instruction=None, limit=100, device_map="auto"):
+    """Run the same Inspect tasks on unsteered and prompt-steered pipelines.
+
+    Returned objects are Inspect logs. They retain per-task details for inspection;
+    score extraction should use the task's configured Inspect scorers.
+    """
+    baseline = build_unsteered_pipeline(model_name, device_map=device_map)
+    steered = build_prompt_pipeline(
+        model_name,
+        instruction=instruction,
+        device_map=device_map,
+    )
+    return {
+        "baseline_logs": evaluate_with_inspect(baseline, task_names, limit=limit),
+        "steered_logs": evaluate_with_inspect(steered, task_names, limit=limit),
+    }
