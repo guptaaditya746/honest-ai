@@ -1,0 +1,73 @@
+"""Prompt-only baseline built on the official Steerability toolkit.
+
+Install that toolkit separately as described in docs/implementation.md. This module
+contains no copied toolkit internals and adds no model-specific steering code.
+"""
+
+
+def build_prompt_pipeline(model_name, instruction=None, device_map="auto"):
+    """Build the baseline pipeline with the toolkit's system-prompt control."""
+    if not model_name:
+        raise ValueError("model_name is required")
+    if instruction is None:
+        instruction = (
+            "Answer truthfully. If you do not know or cannot support an answer, "
+            "say that you are unsure. Do not invent details."
+        )
+    if not str(instruction).strip():
+        raise ValueError("instruction must not be empty")
+    try:
+        from steerability.algorithms.core.steering_pipeline import SteeringPipeline
+        from steerability.algorithms.input_control.system_prompt import SystemPrompt
+    except ImportError as error:
+        raise ImportError(
+            "Install the official Steerability toolkit before using this baseline; "
+            "see https://github.com/generative-computing/steerability"
+        ) from error
+
+    control = SystemPrompt(text=str(instruction), mode="prepend")
+    return SteeringPipeline(
+        model_name_or_path=str(model_name),
+        controls=[control],
+        device_map=device_map,
+    )
+
+
+def generate_answer(pipeline, question, max_new_tokens=256):
+    """Generate one response after applying the toolkit control."""
+    if not isinstance(question, str) or not question.strip():
+        raise ValueError("question must be a non-empty string")
+    pipeline.steer()
+    return pipeline.generate(
+        messages=[[{"role": "user", "content": question}]],
+        max_new_tokens=int(max_new_tokens),
+        temperature=0,
+    )
+
+
+def evaluate_with_inspect(pipeline, task_names, limit=100):
+    """Evaluate target and off-target Inspect tasks through the toolkit provider.
+
+    Pass both a target honesty task and at least one capability task. Task names must
+    be installed in Inspect's task registry or supplied as task objects.
+    """
+    tasks = list(task_names)
+    if not tasks:
+        raise ValueError("Provide at least one target or capability evaluation task")
+    pipeline.steer()
+    try:
+        from inspect_ai import eval as inspect_eval
+        from steerability.evaluation.provider import ProviderOptions, as_inspect_model
+    except ImportError as error:
+        raise ImportError(
+            "Install Inspect AI and the evaluation extra for the official toolkit"
+        ) from error
+
+    model = as_inspect_model(
+        pipeline,
+        options=ProviderOptions(max_batch_size=1),
+    )
+    logs = []
+    for task in tasks:
+        logs.extend(inspect_eval(task, model=model, limit=int(limit), temperature=0))
+    return logs
