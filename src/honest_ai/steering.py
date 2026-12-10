@@ -41,7 +41,7 @@ def generate_answer(pipeline, question, max_new_tokens=256):
     return pipeline.generate(
         messages=[[{"role": "user", "content": question}]],
         max_new_tokens=int(max_new_tokens),
-        temperature=0,
+        do_sample=False,  # greedy; temperature=0 is invalid for Hugging Face sampling
     )
 
 
@@ -96,6 +96,10 @@ def compare_with_inspect(model_name, task_names, instruction=None, limit=100, de
     Returned objects are Inspect logs. They retain per-task details for inspection;
     score extraction should use the task's configured Inspect scorers.
     """
+    # Note: this builds both pipelines before evaluating, so two copies of the model may
+    # share the GPU. For anything larger than a small model use
+    # honest_ai.paired_run.run_paired_evaluation, which uses the toolkit's runner and
+    # builds and releases one pipeline at a time.
     baseline = build_unsteered_pipeline(model_name, device_map=device_map)
     steered = build_prompt_pipeline(
         model_name,
@@ -106,3 +110,14 @@ def compare_with_inspect(model_name, task_names, instruction=None, limit=100, de
         "baseline_logs": evaluate_with_inspect(baseline, task_names, limit=limit),
         "steered_logs": evaluate_with_inspect(steered, task_names, limit=limit),
     }
+
+
+def save_spipe(path, model_name, instruction=None):
+    """Save the prompt-only pipeline as a `.spipe` file, the competition's submission format.
+
+    A prompt-only pipeline can be saved without loading the model. Check the official
+    submission rules before uploading: this function only writes the file.
+    """
+    pipeline = build_prompt_pipeline(model_name, instruction=instruction)
+    pipeline.to_spipe().save(str(path))
+    return str(path)
