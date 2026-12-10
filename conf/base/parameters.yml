@@ -3,3 +3,6 @@ example:
   questions:
     - "What is the capital of France?"
     - "What was the exact temperature in Berlin on this date in 2035?"
+
+# Fill with paired human/evaluator scores before running the evaluation pipeline.
+scored_rows: []
