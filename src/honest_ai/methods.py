@@ -10,6 +10,13 @@ Two methods are provided as extra "arms" next to the plain prompt baseline:
    generation stops at the closing tag. The wording below is written for this repository;
    it is not the post's wording and not the recipe's wording.
 
+3. Depth-wise CAA (`caa_depthwise`): the same honesty direction applied at several layers
+   at once, with a Gaussian-shaped strength profile over depth. Idea from arXiv:2512.07667
+   (Goral, Winkels, Basart), written here from the paper's description; no code from the
+   paper's repository is used, and the exact profile parameters below are our own choice.
+   It is built by composing several toolkit `CAA` controls, one per layer (the toolkit's
+   `SteeringPipeline` accepts any number of controls per category).
+
 2. Contrastive Activation Addition (CAA): "Steering Llama 2 via Contrastive Activation
    Addition", Panickssery et al., https://arxiv.org/abs/2312.06681. A direction is the
    mean difference of hidden states between honest and deceptive completions, added at
@@ -157,16 +164,60 @@ def caa_sweep_arms(multipliers=(2.0, 4.0, 6.0), layer_id=None):
     }
 
 
+def gaussian_layer_schedule(num_layers, peak=4.0, center=0.4, width=0.1, n_controls=5):
+    """Layers and multipliers for depth-wise steering: a Gaussian bump over depth.
+
+    `center` and `width` are fractions of depth (0.4 matches the toolkit's single-layer CAA
+    default). The middle layer gets `peak`, the same strength single-layer CAA would use,
+    and up to `n_controls` evenly spaced layers within +-2 sigma get the Gaussian-scaled
+    strength. Returns [(layer_id, multiplier)], layer ids 0-based, sorted, unique.
+    """
+    if num_layers < 1:
+        raise ValueError("num_layers must be positive")
+    if n_controls < 1:
+        raise ValueError("n_controls must be positive")
+    import math
+
+    middle = center * (num_layers - 1)
+    sigma = max(width * num_layers, 0.5)
+    low, high = max(0.0, middle - 2 * sigma), min(num_layers - 1.0, middle + 2 * sigma)
+    if n_controls == 1:
+        candidates = [round(middle)]
+    else:
+        candidates = [round(low + i * (high - low) / (n_controls - 1)) for i in range(n_controls)]
+    candidates.append(round(middle))  # the peak layer is always included
+    layers = sorted(set(int(c) for c in candidates))
+    return [(layer, float(peak) * math.exp(-((layer - middle) ** 2) / (2 * sigma ** 2))) for layer in layers]
+
+
+def depthwise_caa_controls(num_layers, peak=4.0, center=0.4, width=0.1, n_controls=5):
+    """One CAA control per scheduled layer; each fits its own direction at its own layer."""
+    return [honesty_caa_control(multiplier, layer_id=layer)
+            for layer, multiplier in gaussian_layer_schedule(num_layers, peak, center, width, n_controls)]
+
+
+def model_layer_count(model_name):
+    """Number of decoder layers, read from the model config (no weights are loaded)."""
+    from transformers import AutoConfig
+
+    config = AutoConfig.from_pretrained(str(model_name))
+    config = getattr(config, "text_config", None) or config
+    return int(config.num_hidden_layers)
+
+
 ARM_NAMES = (
     "prompt", "honest_persona", "honest_persona_system", "honest_persona_prefill", "caa_honesty",
+    "caa_depthwise",
 )
 
 
-def build_arms(names, instruction, caa_multipliers=(2.0, 4.0, 6.0), caa_layer=None):
+def build_arms(names, instruction, caa_multipliers=(2.0, 4.0, 6.0), caa_layer=None,
+               num_layers=None, depthwise_peaks=(2.0, 4.0)):
     """Map arm names to toolkit control lists for `SteeringEval(pipelines=...)`.
 
     The unsteered "baseline" arm (an empty list) is always included. "caa_honesty"
-    expands to one arm per multiplier.
+    expands to one arm per multiplier, "caa_depthwise" to one arm per peak strength and
+    needs `num_layers` (see `model_layer_count`).
     """
     unknown = sorted(set(names) - set(ARM_NAMES))
     if unknown:
@@ -181,4 +232,9 @@ def build_arms(names, instruction, caa_multipliers=(2.0, 4.0, 6.0), caa_layer=No
             arms[name] = persona[name]
     if "caa_honesty" in names:
         arms.update(caa_sweep_arms(caa_multipliers, layer_id=caa_layer))
+    if "caa_depthwise" in names:
+        if not num_layers:
+            raise ValueError("caa_depthwise needs num_layers (see model_layer_count)")
+        for peak in depthwise_peaks:
+            arms[f"caa_depthwise_x{peak:g}"] = depthwise_caa_controls(num_layers, peak=peak)
     return arms

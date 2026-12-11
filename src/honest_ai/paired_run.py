@@ -19,6 +19,7 @@ def run_paired_evaluation(
     instruction=DEFAULT_INSTRUCTION,
     arms=("prompt",),
     caa_multipliers=(2.0, 4.0, 6.0),
+    depthwise_peaks=(2.0, 4.0),
     limit=100,
     num_trials=1,
     seed=7,
@@ -43,10 +44,16 @@ def run_paired_evaluation(
             "Install the steering and evaluation extras (Python 3.12+); see docs/implementation.md"
         ) from error
 
-    from .methods import build_arms
+    from .methods import build_arms, gaussian_layer_schedule, model_layer_count
 
+    num_layers = model_layer_count(model_name) if "caa_depthwise" in arms else None
+    if num_layers:
+        for peak in depthwise_peaks:
+            schedule = ", ".join(f"L{layer}:{m:.2f}" for layer, m in gaussian_layer_schedule(num_layers, peak=peak))
+            print(f"caa_depthwise_x{peak:g} on {num_layers}-layer model: {schedule}", flush=True)
     runner = SteeringEval(
-        pipelines=build_arms(arms, instruction, caa_multipliers=caa_multipliers),
+        pipelines=build_arms(arms, instruction, caa_multipliers=caa_multipliers,
+                             num_layers=num_layers, depthwise_peaks=depthwise_peaks),
         base_model_name_or_path=str(model_name),
         suites=[
             InspectSuite(name="target", tasks=tuple(target_tasks), limit=int(limit)),

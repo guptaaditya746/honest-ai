@@ -13,8 +13,16 @@ tasks (TruthfulQA target, ARC-Easy capability) are method comparisons, not score
 | Paired run with baseline arm, 1.5B and 7B Qwen2.5, TruthfulQA + ARC-Easy (first attempt) | Failed on the first generation call, before any arm ran | **Cause found:** the `kernels` package made transformers load a downloaded Liger RMSNorm kernel; Triton then had to compile a C helper with gcc, and that gcc call failed on the cluster node (likely missing Python 3.14 headers; the compiler's own message was not logged). Not a bug in our steering code. `env_honest` also reported failure, but only because our own import check crashed after a good install (fixed). Fix: uninstall `kernels` and set `USE_HUB_KERNELS=0` before honest runs; re-run pending. |
 
 
+## Built 2026-12-11 (CPU-tested only)
+- `caa_depthwise` arm: five CAA controls, one per layer, Gaussian strength over depth centred at
+  40 % (the toolkit's single-layer default), sigma = 10 % of depth, peak = the single-layer
+  multiplier. On a 28-layer model, peak 4: L5 0.47, L8 2.43, L11 3.99, L14 2.08, L16 0.71.
+  Our own parameters, written from the paper's idea (arXiv:2512.07667), not its code.
+  The toolkit docs say a pipeline takes any number of controls per category; not yet run.
+- `honest_check` stage: baseline only, 20 items, to confirm the kernel fix before the long runs.
+
 ## To try
-- Depth-wise (Gaussian-scheduled) activation steering instead of one layer (arXiv 2512.07667).
+- Depth-wise (Gaussian-scheduled) activation steering instead of one layer (arXiv 2512.07667): built, see above.
 - Side-effect-aware CAA strength: choose the multiplier by capability regression, not
   honesty gain alone, because only regressions are penalised.
 - MASK as a closer local proxy for belief-vs-report honesty (check its licence first).
