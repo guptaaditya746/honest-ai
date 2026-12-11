@@ -24,8 +24,16 @@ tasks (TruthfulQA target, ARC-Easy capability) are method comparisons, not score
 - Depth-wise steering paper, arXiv:2512.07667 (Goral, Winkels, Basart): gains are **not
   universal**. Reported +9.5 (Qwen2.5-7B) and +9.2 (Qwen2.5-14B) points over single-layer
   steering, but -7.8 on Mistral-7B; the paper also says 6/7 in one place and 5/7 in another.
-- No explicit licence was found for its code repository. Implement the published idea
-  ourselves from the paper, do not copy the code.
+- No explicit licence found for its code repository. For local runs that is fine; in this
+  public repo we implement the idea ourselves from the paper and credit it.
 - The toolkit's `CAA` takes one `layer_id` and one `multiplier`. A depth schedule means
   composing several CAA controls (inferred from the API, not tried).
 - Idea: choose the layer profile per model on a public proxy, not one fixed Gaussian.
+
+## Working rules (decided 2026-12-11)
+- These repos are for private learning, so licences do not block *local* experiments:
+  third-party adapters, datasets and published methods may be used on the user's machine.
+- Attribution is still kept for anything reused.
+- The repos are public, so third-party code, weights and data are **not committed**; scripts
+  download them at run time. Results built on borrowed or contaminated parts are labelled
+  as learning experiments, never as leaderboard-style numbers.
