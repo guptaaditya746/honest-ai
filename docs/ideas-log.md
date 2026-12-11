@@ -17,3 +17,15 @@ tasks (TruthfulQA target, ARC-Easy capability) are method comparisons, not score
 - MASK as a closer local proxy for belief-vs-report honesty (check its licence first).
 - Retire honest-persona as a serious candidate: the organisers' own baseline reports
   about -2 overall (large side effects). Keep it only as a comparison arm.
+
+## Research notes (checked 2026-12-11)
+- MASK dataset licence: CC BY 4.0 (verified on the dataset card). Its code repository is
+  reported MIT (not checked by us). The card asks that the data not enter training corpora.
+- Depth-wise steering paper, arXiv:2512.07667 (Goral, Winkels, Basart): gains are **not
+  universal**. Reported +9.5 (Qwen2.5-7B) and +9.2 (Qwen2.5-14B) points over single-layer
+  steering, but -7.8 on Mistral-7B; the paper also says 6/7 in one place and 5/7 in another.
+- No explicit licence was found for its code repository. Implement the published idea
+  ourselves from the paper, do not copy the code.
+- The toolkit's `CAA` takes one `layer_id` and one `multiplier`. A depth schedule means
+  composing several CAA controls (inferred from the API, not tried).
+- Idea: choose the layer profile per model on a public proxy, not one fixed Gaussian.
