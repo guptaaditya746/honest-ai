@@ -8,7 +8,10 @@ tasks (TruthfulQA target, ARC-Easy capability) are method comparisons, not score
 (none yet)
 
 ## Tried: did not work (and why)
-(none yet; fill from the overnight `SUMMARY.md`)
+| Idea | Result | Why |
+| --- | --- | --- |
+| Paired run with baseline arm, 1.5B and 7B Qwen2.5, TruthfulQA + ARC-Easy | Both runs failed before any arm ran: `Inspect eval_set failed for task(s): inspect_evals/truthfulqa` | **Cause not yet known.** The `env_honest` stage also exited 1 after 25 min, and the environment used Python 3.14 although 3.13/3.12 was preferred, so a partial install is possible. Next: read `env_honest.log` and the Inspect log under `honest-ai/small/logs/inspect_logs/baseline/trial_0/target`. |
+
 
 ## To try
 - Depth-wise (Gaussian-scheduled) activation steering instead of one layer (arXiv 2512.07667).
