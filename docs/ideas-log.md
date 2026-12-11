@@ -10,7 +10,7 @@ tasks (TruthfulQA target, ARC-Easy capability) are method comparisons, not score
 ## Tried: did not work (and why)
 | Idea | Result | Why |
 | --- | --- | --- |
-| Paired run with baseline arm, 1.5B and 7B Qwen2.5, TruthfulQA + ARC-Easy | Both runs failed before any arm ran: `Inspect eval_set failed for task(s): inspect_evals/truthfulqa` | **Cause not yet known.** The `env_honest` stage also exited 1 after 25 min, and the environment used Python 3.14 although 3.13/3.12 was preferred, so a partial install is possible. Next: read `env_honest.log` and the Inspect log under `honest-ai/small/logs/inspect_logs/baseline/trial_0/target`. |
+| Paired run with baseline arm, 1.5B and 7B Qwen2.5, TruthfulQA + ARC-Easy (first attempt) | Failed on the first generation call, before any arm ran | **Cause found:** the `kernels` package made transformers load a downloaded Liger RMSNorm kernel; Triton then had to compile a C helper with gcc, and that gcc call failed on the cluster node (likely missing Python 3.14 headers; the compiler's own message was not logged). Not a bug in our steering code. `env_honest` also reported failure, but only because our own import check crashed after a good install (fixed). Fix: uninstall `kernels` and set `USE_HUB_KERNELS=0` before honest runs; re-run pending. |
 
 
 ## To try
