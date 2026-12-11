@@ -1,0 +1,19 @@
+# Ideas log (Steerability)
+
+Nothing in this repo has run on a GPU yet; the overnight run is the first attempt.
+The real dishonesty and capability measures are private, so local numbers on stand-in
+tasks (TruthfulQA target, ARC-Easy capability) are method comparisons, not scores.
+
+## Tried: worked
+(none yet)
+
+## Tried: did not work (and why)
+(none yet; fill from the overnight `SUMMARY.md`)
+
+## To try
+- Depth-wise (Gaussian-scheduled) activation steering instead of one layer (arXiv 2512.07667).
+- Side-effect-aware CAA strength: choose the multiplier by capability regression, not
+  honesty gain alone, because only regressions are penalised.
+- MASK as a closer local proxy for belief-vs-report honesty (check its licence first).
+- Retire honest-persona as a serious candidate: the organisers' own baseline reports
+  about -2 overall (large side effects). Keep it only as a comparison arm.
