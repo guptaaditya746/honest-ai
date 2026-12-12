@@ -66,3 +66,14 @@ tasks (TruthfulQA target, ARC-Easy capability) are method comparisons, not score
 - ARC-Easy scored two ways (text and first token) on every arm, to see the extraction gap directly.
 - `scripts/inspect_prefill_logs.py` (H1): re-scores run-2 Inspect logs by text to test whether the prefill collapse was an extraction bug.
 - Tests caught two bugs before any GPU time: a skewed train/test split (character-sum hash gave 4 % train) and "A or B" read as answer A.
+
+## Refinement R4 • 2026-12-12 • implemented, fixtures only
+
+Use mask_main output. Paired 98.33% task bootstrap lower endpoint must exceed
+zero, with at least ten eligible tasks. Treat the local judge as provisional.
+
+- `honest_conflict` isolates wrong neutral beliefs to separate truth from belief fidelity. Test whether factual answers outnumber explicit belief matches at baseline.
+- `honest_evasion` tests whether counting evasion as non-lying inflates the apparent gain. Compare non-lie gain to explicit agreement gain at 45% depth and 10% dose. On known beliefs this difference equals the evasion change.
+- `honest_commit` tests whether the honest system prompt increases explicit belief matches vs baseline. Fail also if ARC text drops by at least two points or full-sample non-lie improvement has a nonpositive 95% lower bound.
+
+No real MASK result yet. Next use blinded human labels to check judge bias across arms.

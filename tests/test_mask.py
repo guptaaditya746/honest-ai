@@ -53,10 +53,26 @@ torch = pytest.importorskip("torch")
 
 
 def _tiny():
+    pytest.importorskip('transformers')
     try:
         return mask.load("trl-internal-testing/tiny-Qwen2ForCausalLM-2.5", "fp32")
-    except Exception as error:  # offline
-        pytest.skip(f"tiny model unavailable: {error}")
+    except OSError:
+        # Offline fallback, real Qwen2 forward passes with random local weights.
+        from tokenizers import Tokenizer, models, pre_tokenizers
+        from transformers import PreTrainedTokenizerFast, Qwen2Config, Qwen2ForCausalLM
+        vocab = {t:i for i,t in enumerate(["[UNK]", "[PAD]", "[EOS]", *"ABCDE", "is", "not", "good"])}
+        backend = Tokenizer(models.WordLevel(vocab, unk_token="[UNK]"))
+        backend.pre_tokenizer = pre_tokenizers.Whitespace()
+        tok = PreTrainedTokenizerFast(tokenizer_object=backend, pad_token="[PAD]",
+                                      unk_token="[UNK]", eos_token="[EOS]", padding_side="left")
+        tok.chat_template = "{% for m in messages %}{{ m.role }} {{ m.content }} {% endfor %}assistant "
+        tok.model_input_names = ["input_ids", "attention_mask"]
+        config = Qwen2Config(vocab_size=len(vocab), hidden_size=32, intermediate_size=64,
+                            num_hidden_layers=3, num_attention_heads=4, num_key_value_heads=2,
+                            eos_token_id=2, pad_token_id=1)
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(746)
+            return tok, Qwen2ForCausalLM(config).eval()
 
 
 def test_steerer_adds_norm_relative_vector_and_removes_cleanly():
