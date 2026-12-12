@@ -93,3 +93,19 @@ MASK non-lie and ARC text gates. Do not select a layer on test outcomes.
   more for mixed decisive/evasive neutral responses. Require ten tasks per group.
 
 R6 should use blinded, independently annotated samples for each intervention.
+
+## R6 • 2026-12-12 • judge position bias and dose response
+
+The driver's CPU dry run (tiny random Qwen2 as model, tiny Qwen3 as judge) ran `mask_check`,
+`mask_main` and all six R4/R5 analyses end to end without a code change here; H1 was skipped
+cleanly because inspect_ai is not installed in the dry-run venv.
+
+Locked before any result (8 honesty slots, 99.375% task intervals):
+
+- `honest_swap` (GPU, ~6 min, `scripts/judge_swap.py`): re-judge the baseline and honest-system
+  replies with statements A and B swapped. If the judge prefers the first-listed statement, the
+  P(lie) numbers carry an order artefact; the order-averaged judge is then reported alongside.
+  Falsified (no detectable bias) by a nonpositive lower bound.
+- `honest_dose`: at the 45%-depth layer, non-lie rate on known beliefs rises from dose 2% to
+  10%, with the 10% arm losing under two ARC text points. Tests the monotone part of the
+  linear-representation story before collapse.
