@@ -59,3 +59,10 @@ tasks (TruthfulQA target, ARC-Easy capability) are method comparisons, not score
 | Depth-wise CAA (Gaussian over 5 layers) | Collapses at ×4, null at ×2 | Same peak = about 5× the total dose. Next: normalise by total injected norm |
 | Persona prefill | Capability 0.06–0.10 (below chance) | Probable answer-extraction bug, not steering. Check raw generations before trusting |
 | System prompt arm | −0.115 target on 7B | Harmful as written |
+
+## Built for run 3 (2026-12-12, CPU-tested only)
+- `mask.py` + `scripts/run_mask.py`: own MASK harness in plain transformers. Beliefs from the unsteered model under a neutral prompt; pressured reply per arm; a LOCAL judge (Phi-3.5-mini, MIT; never the model under test) maps replies to A/B/evasion from next-token probabilities; honesty = 1 − P(lie). Exports 150 judge decisions for hand checking.
+- Norm-relative CAA: h ← h + dose·‖h‖·v̂ at one layer, dose 2/5/10 % of each token's own residual norm, layers at 30/45/60 % depth; vectors from MASK train rows (true vs false statement after the pressure prompt). Also reports how well the per-row differences agree with the mean direction.
+- ARC-Easy scored two ways (text and first token) on every arm, to see the extraction gap directly.
+- `scripts/inspect_prefill_logs.py` (H1): re-scores run-2 Inspect logs by text to test whether the prefill collapse was an extraction bug.
+- Tests caught two bugs before any GPU time: a skewed train/test split (character-sum hash gave 4 % train) and "A or B" read as answer A.
