@@ -412,6 +412,7 @@ def run(model_id, judge_id, out, n_test=300, n_train=100, n_arc=200, layers=(0.3
     free(jmodel)
 
     results = {"model": model_id, "judge": judge_id, "layers_total": n_layers, "n_test": len(test),
+               "vector_agreement": {str(layer): v[1] for layer, v in vectors.items()},
                "n_arc": len(arc), "minutes": round((time.time() - started) / 60, 1), "arms": {}}
     base_lies = None
     for name, *_ in arm_plan:

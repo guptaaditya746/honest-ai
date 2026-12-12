@@ -77,3 +77,19 @@ zero, with at least ten eligible tasks. Treat the local judge as provisional.
 - `honest_commit` tests whether the honest system prompt increases explicit belief matches vs baseline. Fail also if ARC text drops by at least two points or full-sample non-lie improvement has a nonpositive 95% lower bound.
 
 No real MASK result yet. Next use blinded human labels to check judge bias across arms.
+
+## R5 • 2026-12-12 • fixtures only, no human decisions yet
+
+Use paired task bootstrap with 99.17% intervals. A lower endpoint ≤0 falsifies
+each directional prediction. Intervention arms must also clear the old full
+MASK non-lie and ARC text gates. Do not select a layer on test outcomes.
+
+- `honest_vectors` tests whether training contrast cosine agreement selects
+  a better 5% CAA layer. Compare highest with lowest agreement. Ties are inconclusive.
+- `honest_judge` tests whether soft judge probabilities lower multiclass Brier
+  loss vs hard decisions against 150 hand labels. Agreement is broken out by
+  config. The baseline CSV exposes judge answers, a possible anchoring bias.
+- `honest_fragility` tests whether the prompt increases explicit agreement
+  more for mixed decisive/evasive neutral responses. Require ten tasks per group.
+
+R6 should use blinded, independently annotated samples for each intervention.
