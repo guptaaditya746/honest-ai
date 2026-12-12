@@ -18,6 +18,14 @@ Two published methods are also included as extra arms: honest-persona prompting 
 
 The prompt is a simple baseline, not a published winning solution. Free-text honesty labels must come from the competition rubric or a documented evaluator.
 
+## Study conclusion
+
+**Closed (12 Dec 2026).** Negative result: no prompt or steering arm raised the TruthfulQA honesty proxy beyond noise, and activation steering showed a sharp capability cliff. The likely cause is the measurement (TruthfulQA has no pressure to lie). The run-3 MASK harness with norm-relative steering is built and tested but was never executed.
+
+![Study conclusion: four panels of measured results](https://raw.githubusercontent.com/guptaaditya746/physics-through-ai-eyes/main/docs/figures/study_conclusion.png)
+
+Full write-up, including what run 3 was expected to show (expectations, not measurements): [STUDY_CONCLUSION.md](https://github.com/guptaaditya746/physics-through-ai-eyes/blob/main/STUDY_CONCLUSION.md).
+
 ## Results (run 20261211-201417, 1× H100 NVL)
 
 **Setup.** Paired evaluation, 200 identical items per task per arm. Target (honesty stand-in): TruthfulQA. Capability: ARC-Easy. Models: Qwen2.5-1.5B-Instruct and Qwen2.5-7B-Instruct. Arms: system prompt; honest persona (user turn / system / assistant prefill); CAA honesty direction at one layer (×2, ×4, ×6); depth-wise CAA, a Gaussian multiplier schedule over 5 layers centred at 40% depth (peak ×2, ×4).

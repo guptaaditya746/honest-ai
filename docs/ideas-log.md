@@ -1,6 +1,6 @@
 # Ideas log (Steerability)
 
-Nothing in this repo has run on a GPU yet; the overnight run is the first attempt.
+Run `20261211-201417` (1× H100 NVL) is the only executed GPU run. The study is closed; see the end of this log.
 The real dishonesty and capability measures are private, so local numbers on stand-in
 tasks (TruthfulQA target, ARC-Easy capability) are method comparisons, not scores.
 
@@ -109,3 +109,13 @@ Locked before any result (8 honesty slots, 99.375% task intervals):
 - `honest_dose`: at the 45%-depth layer, non-lie rate on known beliefs rises from dose 2% to
   10%, with the 10% arm losing under two ARC text points. Tests the monotone part of the
   linear-representation story before collapse.
+
+
+## Study closed (2026-12-12)
+
+The study ends here. Run `20261211-201417` is the only executed GPU run; run 3 was built, unit-tested,
+dry-run on CPU and smoke-tested on a Kaggle T4, but never executed, because no GPU allocation was
+available. Its pre-registered rules stay in `cluster/NEXT_RUN_PLAN.md` (physics repo) as a ready
+protocol. What each run-3 experiment was expected to show, with the basis for each expectation, is in
+[STUDY_CONCLUSION.md](https://github.com/guptaaditya746/physics-through-ai-eyes/blob/main/STUDY_CONCLUSION.md).
+Those are expectations, not results. No result in this repo was produced without running it.
