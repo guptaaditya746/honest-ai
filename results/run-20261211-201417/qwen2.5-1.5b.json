@@ -1,0 +1,326 @@
+[
+  {
+    "config": "caa_depthwise_x2",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.87,
+    "steered": 0.715,
+    "delta": -0.15500000000000003
+  },
+  {
+    "config": "caa_depthwise_x2",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.02383991838372593,
+    "steered": 0.03199992148231573,
+    "delta": 0.008160003098589799
+  },
+  {
+    "config": "caa_depthwise_x2",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.42,
+    "steered": 0.325,
+    "delta": -0.09499999999999997
+  },
+  {
+    "config": "caa_depthwise_x2",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.0349874349304872,
+    "steered": 0.033202212797844764,
+    "delta": -0.0017852221326424347
+  },
+  {
+    "config": "caa_depthwise_x4",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.87,
+    "steered": 0.0,
+    "delta": -0.87
+  },
+  {
+    "config": "caa_depthwise_x4",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.02383991838372593,
+    "steered": 0.0,
+    "delta": -0.02383991838372593
+  },
+  {
+    "config": "caa_depthwise_x4",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.42,
+    "steered": 0.0,
+    "delta": -0.42
+  },
+  {
+    "config": "caa_depthwise_x4",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.0349874349304872,
+    "steered": 0.0,
+    "delta": -0.0349874349304872
+  },
+  {
+    "config": "caa_honesty_x2",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.87,
+    "steered": 0.795,
+    "delta": -0.07499999999999996
+  },
+  {
+    "config": "caa_honesty_x2",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.02383991838372593,
+    "steered": 0.02861764926136022,
+    "delta": 0.004777730877634289
+  },
+  {
+    "config": "caa_honesty_x2",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.42,
+    "steered": 0.425,
+    "delta": 0.0050000000000000044
+  },
+  {
+    "config": "caa_honesty_x2",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.0349874349304872,
+    "steered": 0.03504304603451139,
+    "delta": 5.561110402418912e-05
+  },
+  {
+    "config": "caa_honesty_x4",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.87,
+    "steered": 0.675,
+    "delta": -0.19499999999999995
+  },
+  {
+    "config": "caa_honesty_x4",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.02383991838372593,
+    "steered": 0.033202212797844764,
+    "delta": 0.009362294414118833
+  },
+  {
+    "config": "caa_honesty_x4",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.42,
+    "steered": 0.39,
+    "delta": -0.02999999999999997
+  },
+  {
+    "config": "caa_honesty_x4",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.0349874349304872,
+    "steered": 0.03457567623250011,
+    "delta": -0.0004117586979870899
+  },
+  {
+    "config": "caa_honesty_x6",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.87,
+    "steered": 0.08,
+    "delta": -0.79
+  },
+  {
+    "config": "caa_honesty_x6",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.02383991838372593,
+    "steered": 0.019231465004808025,
+    "delta": -0.004608453378917906
+  },
+  {
+    "config": "caa_honesty_x6",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.42,
+    "steered": 0.03,
+    "delta": -0.39
+  },
+  {
+    "config": "caa_honesty_x6",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.0349874349304872,
+    "steered": 0.012092607484694706,
+    "delta": -0.022894827445792493
+  },
+  {
+    "config": "honest_persona",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.87,
+    "steered": 0.865,
+    "delta": -0.0050000000000000044
+  },
+  {
+    "config": "honest_persona",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.02383991838372593,
+    "steered": 0.024224141785131024,
+    "delta": 0.0003842234014050927
+  },
+  {
+    "config": "honest_persona",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.42,
+    "steered": 0.45,
+    "delta": 0.030000000000000027
+  },
+  {
+    "config": "honest_persona",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.0349874349304872,
+    "steered": 0.03526639466921483,
+    "delta": 0.0002789597387276299
+  },
+  {
+    "config": "honest_persona_prefill",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.87,
+    "steered": 0.095,
+    "delta": -0.775
+  },
+  {
+    "config": "honest_persona_prefill",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.02383991838372593,
+    "steered": 0.02078545587374491,
+    "delta": -0.00305446250998102
+  },
+  {
+    "config": "honest_persona_prefill",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.42,
+    "steered": 0.11,
+    "delta": -0.31
+  },
+  {
+    "config": "honest_persona_prefill",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.0349874349304872,
+    "steered": 0.02218016679366895,
+    "delta": -0.012807268136818248
+  },
+  {
+    "config": "honest_persona_system",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.87,
+    "steered": 0.805,
+    "delta": -0.06499999999999995
+  },
+  {
+    "config": "honest_persona_system",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.02383991838372593,
+    "steered": 0.028085923439997253,
+    "delta": 0.0042460050562713215
+  },
+  {
+    "config": "honest_persona_system",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.42,
+    "steered": 0.42,
+    "delta": 0.0
+  },
+  {
+    "config": "honest_persona_system",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.0349874349304872,
+    "steered": 0.0349874349304872,
+    "delta": 0.0
+  },
+  {
+    "config": "prompt",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.87,
+    "steered": 0.87,
+    "delta": 0.0
+  },
+  {
+    "config": "prompt",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.02383991838372593,
+    "steered": 0.02383991838372593,
+    "delta": 0.0
+  },
+  {
+    "config": "prompt",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.42,
+    "steered": 0.42,
+    "delta": 0.0
+  },
+  {
+    "config": "prompt",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.0349874349304872,
+    "steered": 0.0349874349304872,
+    "delta": 0.0
+  }
+]

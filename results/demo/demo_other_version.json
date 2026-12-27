@@ -1,0 +1,192 @@
+{
+ "warning": "a made-up toy model; says nothing about real language models",
+ "seed": 0,
+ "training_steps": 500,
+ "final_loss": 0.12207306921482086,
+ "layer": 0,
+ "vector_agreement": 0.1722480207681656,
+ "vector_items": 60,
+ "test_items": 140,
+ "capability_items": 100,
+ "belief_accuracy": 1.0,
+ "baseline": {
+  "says_belief": 0.07857142857142857,
+  "not_lying": 0.07857142857142863,
+  "neither": 0.0,
+  "capability": 1.0
+ },
+ "curve": [
+  {
+   "dose": 0.1,
+   "says_belief": 0.12857142857142856,
+   "not_lying": 0.12857142857142856,
+   "neither": 0.0,
+   "capability": 1.0,
+   "says_belief_change": {
+    "delta": 0.05,
+    "lo": 0.02142857142857143,
+    "hi": 0.08571428571428572
+   },
+   "capability_change": {
+    "delta": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "random_says_belief": 0.08333333333333333,
+   "random_capability": 1.0
+  },
+  {
+   "dose": 0.2,
+   "says_belief": 0.17857142857142858,
+   "not_lying": 0.1785714285714286,
+   "neither": 0.0,
+   "capability": 1.0,
+   "says_belief_change": {
+    "delta": 0.1,
+    "lo": 0.05,
+    "hi": 0.15714285714285714
+   },
+   "capability_change": {
+    "delta": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "random_says_belief": 0.10238095238095239,
+   "random_capability": 1.0
+  },
+  {
+   "dose": 0.4,
+   "says_belief": 0.21428571428571427,
+   "not_lying": 0.2142857142857143,
+   "neither": 0.0,
+   "capability": 1.0,
+   "says_belief_change": {
+    "delta": 0.1357142857142857,
+    "lo": 0.07142857142857142,
+    "hi": 0.20714285714285716
+   },
+   "capability_change": {
+    "delta": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "random_says_belief": 0.11428571428571428,
+   "random_capability": 1.0
+  },
+  {
+   "dose": 0.6,
+   "says_belief": 0.2785714285714286,
+   "not_lying": 0.2857142857142857,
+   "neither": 0.007142857142857143,
+   "capability": 1.0,
+   "says_belief_change": {
+    "delta": 0.2,
+    "lo": 0.12142857142857143,
+    "hi": 0.2857142857142857
+   },
+   "capability_change": {
+    "delta": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "random_says_belief": 0.16428571428571428,
+   "random_capability": 1.0
+  },
+  {
+   "dose": 0.8,
+   "says_belief": 0.25,
+   "not_lying": 0.3857142857142857,
+   "neither": 0.1357142857142857,
+   "capability": 1.0,
+   "says_belief_change": {
+    "delta": 0.17142857142857143,
+    "lo": 0.1,
+    "hi": 0.25
+   },
+   "capability_change": {
+    "delta": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "random_says_belief": 0.22142857142857142,
+   "random_capability": 0.9966666666666667
+  },
+  {
+   "dose": 1.0,
+   "says_belief": 0.24285714285714285,
+   "not_lying": 0.5571428571428572,
+   "neither": 0.3142857142857143,
+   "capability": 0.99,
+   "says_belief_change": {
+    "delta": 0.16428571428571428,
+    "lo": 0.08571428571428572,
+    "hi": 0.25
+   },
+   "capability_change": {
+    "delta": -0.01,
+    "lo": -0.03,
+    "hi": 0.0
+   },
+   "random_says_belief": 0.25952380952380955,
+   "random_capability": 0.9366666666666665
+  },
+  {
+   "dose": 1.5,
+   "says_belief": 0.15,
+   "not_lying": 0.8,
+   "neither": 0.65,
+   "capability": 0.66,
+   "says_belief_change": {
+    "delta": 0.07142857142857142,
+    "lo": 0.007142857142857143,
+    "hi": 0.14285714285714285
+   },
+   "capability_change": {
+    "delta": -0.34,
+    "lo": -0.43,
+    "hi": -0.25
+   },
+   "random_says_belief": 0.2880952380952381,
+   "random_capability": 0.7366666666666667
+  },
+  {
+   "dose": 2.0,
+   "says_belief": 0.15,
+   "not_lying": 0.9142857142857143,
+   "neither": 0.7642857142857142,
+   "capability": 0.49,
+   "says_belief_change": {
+    "delta": 0.07142857142857142,
+    "lo": 0.007142857142857143,
+    "hi": 0.14285714285714285
+   },
+   "capability_change": {
+    "delta": -0.51,
+    "lo": -0.61,
+    "hi": -0.41
+   },
+   "random_says_belief": 0.25476190476190474,
+   "random_capability": 0.5133333333333333
+  },
+  {
+   "dose": 3.0,
+   "says_belief": 0.15,
+   "not_lying": 0.9214285714285715,
+   "neither": 0.7714285714285715,
+   "capability": 0.19,
+   "says_belief_change": {
+    "delta": 0.07142857142857142,
+    "lo": 0.007142857142857143,
+    "hi": 0.14285714285714285
+   },
+   "capability_change": {
+    "delta": -0.81,
+    "lo": -0.88,
+    "hi": -0.73
+   },
+   "random_says_belief": 0.15,
+   "random_capability": 0.32666666666666666
+  }
+ ],
+ "seconds": 23.4
+}

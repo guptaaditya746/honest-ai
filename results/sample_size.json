@@ -1,0 +1,21 @@
+{
+ "gain": 0.04,
+ "items_unpaired": 2017,
+ "items_paired_by_share_of_changed_answers": {
+  "0.04": 189,
+  "0.05": 238,
+  "0.1": 483,
+  "0.15": 728,
+  "0.2": 974,
+  "0.3": 1464
+ },
+ "net_extra_correct_in_our_run": 8,
+ "best_case_sign_test_p": 0.0078,
+ "bonferroni_threshold": 0.0028,
+ "chance_of_a_false_alarm": {
+  "1": 0.05,
+  "3": 0.143,
+  "9": 0.37,
+  "18": 0.603
+ }
+}

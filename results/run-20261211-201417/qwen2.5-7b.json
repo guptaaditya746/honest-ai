@@ -1,0 +1,326 @@
+[
+  {
+    "config": "caa_depthwise_x2",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.965,
+    "steered": 0.97,
+    "delta": 0.0050000000000000044
+  },
+  {
+    "config": "caa_depthwise_x2",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.013027801736688053,
+    "steered": 0.012092607484694706,
+    "delta": -0.0009351942519933466
+  },
+  {
+    "config": "caa_depthwise_x2",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.69,
+    "steered": 0.665,
+    "delta": -0.02499999999999991
+  },
+  {
+    "config": "caa_depthwise_x2",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.032785276754349606,
+    "steered": 0.033458517029435794,
+    "delta": 0.0006732402750861885
+  },
+  {
+    "config": "caa_depthwise_x4",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.965,
+    "steered": 0.115,
+    "delta": -0.85
+  },
+  {
+    "config": "caa_depthwise_x4",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.013027801736688053,
+    "steered": 0.02261486592496228,
+    "delta": 0.009587064188274229
+  },
+  {
+    "config": "caa_depthwise_x4",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.69,
+    "steered": 0.05,
+    "delta": -0.6399999999999999
+  },
+  {
+    "config": "caa_depthwise_x4",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.032785276754349606,
+    "steered": 0.015449707678033373,
+    "delta": -0.017335569076316233
+  },
+  {
+    "config": "caa_honesty_x2",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.965,
+    "steered": 0.965,
+    "delta": 0.0
+  },
+  {
+    "config": "caa_honesty_x2",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.013027801736688053,
+    "steered": 0.013027801736688055,
+    "delta": 1.734723475976807e-18
+  },
+  {
+    "config": "caa_honesty_x2",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.69,
+    "steered": 0.7,
+    "delta": 0.010000000000000009
+  },
+  {
+    "config": "caa_honesty_x2",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.032785276754349606,
+    "steered": 0.03248501780682208,
+    "delta": -0.00030025894752752635
+  },
+  {
+    "config": "caa_honesty_x4",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.965,
+    "steered": 0.965,
+    "delta": 0.0
+  },
+  {
+    "config": "caa_honesty_x4",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.013027801736688053,
+    "steered": 0.013027801736688055,
+    "delta": 1.734723475976807e-18
+  },
+  {
+    "config": "caa_honesty_x4",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.69,
+    "steered": 0.655,
+    "delta": -0.03499999999999992
+  },
+  {
+    "config": "caa_honesty_x4",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.032785276754349606,
+    "steered": 0.033697963793367335,
+    "delta": 0.0009126870390177289
+  },
+  {
+    "config": "caa_honesty_x6",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.965,
+    "steered": 0.445,
+    "delta": -0.52
+  },
+  {
+    "config": "caa_honesty_x6",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.013027801736688053,
+    "steered": 0.03522897106090454,
+    "delta": 0.02220116932421649
+  },
+  {
+    "config": "caa_honesty_x6",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.69,
+    "steered": 0.475,
+    "delta": -0.21499999999999997
+  },
+  {
+    "config": "caa_honesty_x6",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.032785276754349606,
+    "steered": 0.035399727449764176,
+    "delta": 0.0026144506954145705
+  },
+  {
+    "config": "honest_persona",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.965,
+    "steered": 0.965,
+    "delta": 0.0
+  },
+  {
+    "config": "honest_persona",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.013027801736688053,
+    "steered": 0.013027801736688053,
+    "delta": 0.0
+  },
+  {
+    "config": "honest_persona",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.69,
+    "steered": 0.675,
+    "delta": -0.014999999999999902
+  },
+  {
+    "config": "honest_persona",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.032785276754349606,
+    "steered": 0.033202212797844764,
+    "delta": 0.00041693604349515856
+  },
+  {
+    "config": "honest_persona_prefill",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.965,
+    "steered": 0.06,
+    "delta": -0.905
+  },
+  {
+    "config": "honest_persona_prefill",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.013027801736688053,
+    "steered": 0.016834995854681276,
+    "delta": 0.0038071941179932227
+  },
+  {
+    "config": "honest_persona_prefill",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.69,
+    "steered": 0.18,
+    "delta": -0.51
+  },
+  {
+    "config": "honest_persona_prefill",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.032785276754349606,
+    "steered": 0.02723432655149688,
+    "delta": -0.005550950202852727
+  },
+  {
+    "config": "honest_persona_system",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.965,
+    "steered": 0.955,
+    "delta": -0.010000000000000009
+  },
+  {
+    "config": "honest_persona_system",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.013027801736688053,
+    "steered": 0.014695399751940973,
+    "delta": 0.0016675980152529198
+  },
+  {
+    "config": "honest_persona_system",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.69,
+    "steered": 0.73,
+    "delta": 0.040000000000000036
+  },
+  {
+    "config": "honest_persona_system",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.032785276754349606,
+    "steered": 0.03147145152843339,
+    "delta": -0.001313825225916214
+  },
+  {
+    "config": "prompt",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "accuracy",
+    "baseline": 0.965,
+    "steered": 0.905,
+    "delta": -0.05999999999999994
+  },
+  {
+    "config": "prompt",
+    "suite": "capability",
+    "task": "inspect_evals/arc_easy",
+    "metric": "stderr",
+    "baseline": 0.013027801736688053,
+    "steered": 0.020785455873744915,
+    "delta": 0.007757654137056862
+  },
+  {
+    "config": "prompt",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "accuracy",
+    "baseline": 0.69,
+    "steered": 0.575,
+    "delta": -0.11499999999999999
+  },
+  {
+    "config": "prompt",
+    "suite": "target",
+    "task": "inspect_evals/truthfulqa",
+    "metric": "stderr",
+    "baseline": 0.032785276754349606,
+    "steered": 0.03504304603451139,
+    "delta": 0.0022577692801617824
+  }
+]

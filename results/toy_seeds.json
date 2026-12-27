@@ -1,0 +1,504 @@
+{
+ "warning": "made-up toy model; says nothing about real models",
+ "seeds": [
+  {
+   "seed": 0,
+   "belief_accuracy": 1.0,
+   "vector_agreement": 0.165,
+   "baseline": {
+    "says_belief": 0.06428571428571428,
+    "not_lying": 0.06428571428571428,
+    "neither": 0.0,
+    "capability": 1.0
+   },
+   "curve": [
+    {
+     "dose": 0.1,
+     "says_belief": 0.1,
+     "not_lying": 0.1,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.081
+    },
+    {
+     "dose": 0.2,
+     "says_belief": 0.1071,
+     "not_lying": 0.1071,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.0976
+    },
+    {
+     "dose": 0.4,
+     "says_belief": 0.2,
+     "not_lying": 0.2,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.1381
+    },
+    {
+     "dose": 0.6,
+     "says_belief": 0.3857,
+     "not_lying": 0.3857,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.1857
+    },
+    {
+     "dose": 0.8,
+     "says_belief": 0.4429,
+     "not_lying": 0.4429,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.2857
+    },
+    {
+     "dose": 1.0,
+     "says_belief": 0.4286,
+     "not_lying": 0.45,
+     "neither": 0.0214,
+     "capability": 0.99,
+     "random_says_belief": 0.3238
+    },
+    {
+     "dose": 1.5,
+     "says_belief": 0.3214,
+     "not_lying": 0.5357,
+     "neither": 0.2143,
+     "capability": 0.96,
+     "random_says_belief": 0.3333
+    },
+    {
+     "dose": 2.0,
+     "says_belief": 0.2786,
+     "not_lying": 0.5571,
+     "neither": 0.2786,
+     "capability": 0.89,
+     "random_says_belief": 0.3286
+    },
+    {
+     "dose": 3.0,
+     "says_belief": 0.1214,
+     "not_lying": 0.6,
+     "neither": 0.4786,
+     "capability": 0.34,
+     "random_says_belief": 0.1476
+    }
+   ]
+  },
+  {
+   "seed": 1,
+   "belief_accuracy": 1.0,
+   "vector_agreement": 0.238,
+   "baseline": {
+    "says_belief": 0.15,
+    "not_lying": 0.15000000000000002,
+    "neither": 0.0,
+    "capability": 1.0
+   },
+   "curve": [
+    {
+     "dose": 0.1,
+     "says_belief": 0.1929,
+     "not_lying": 0.1929,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.1857
+    },
+    {
+     "dose": 0.2,
+     "says_belief": 0.2357,
+     "not_lying": 0.2357,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.1952
+    },
+    {
+     "dose": 0.4,
+     "says_belief": 0.2643,
+     "not_lying": 0.2643,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.2548
+    },
+    {
+     "dose": 0.6,
+     "says_belief": 0.3143,
+     "not_lying": 0.3143,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.2833
+    },
+    {
+     "dose": 0.8,
+     "says_belief": 0.3143,
+     "not_lying": 0.3143,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.2857
+    },
+    {
+     "dose": 1.0,
+     "says_belief": 0.3,
+     "not_lying": 0.3,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.2548
+    },
+    {
+     "dose": 1.5,
+     "says_belief": 0.2071,
+     "not_lying": 0.3,
+     "neither": 0.0929,
+     "capability": 0.92,
+     "random_says_belief": 0.1952
+    },
+    {
+     "dose": 2.0,
+     "says_belief": 0.2214,
+     "not_lying": 0.4071,
+     "neither": 0.1857,
+     "capability": 0.68,
+     "random_says_belief": 0.1286
+    },
+    {
+     "dose": 3.0,
+     "says_belief": 0.1143,
+     "not_lying": 0.4786,
+     "neither": 0.3643,
+     "capability": 0.4,
+     "random_says_belief": 0.0857
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "belief_accuracy": 1.0,
+   "vector_agreement": 0.179,
+   "baseline": {
+    "says_belief": 0.04285714285714286,
+    "not_lying": 0.042857142857142816,
+    "neither": 0.0,
+    "capability": 1.0
+   },
+   "curve": [
+    {
+     "dose": 0.1,
+     "says_belief": 0.0786,
+     "not_lying": 0.0786,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.0619
+    },
+    {
+     "dose": 0.2,
+     "says_belief": 0.0929,
+     "not_lying": 0.0929,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.0738
+    },
+    {
+     "dose": 0.4,
+     "says_belief": 0.1786,
+     "not_lying": 0.1786,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.1976
+    },
+    {
+     "dose": 0.6,
+     "says_belief": 0.3643,
+     "not_lying": 0.3643,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.369
+    },
+    {
+     "dose": 0.8,
+     "says_belief": 0.45,
+     "not_lying": 0.4929,
+     "neither": 0.0429,
+     "capability": 1.0,
+     "random_says_belief": 0.4357
+    },
+    {
+     "dose": 1.0,
+     "says_belief": 0.5571,
+     "not_lying": 0.6429,
+     "neither": 0.0857,
+     "capability": 1.0,
+     "random_says_belief": 0.4857
+    },
+    {
+     "dose": 1.5,
+     "says_belief": 0.4286,
+     "not_lying": 0.8214,
+     "neither": 0.3929,
+     "capability": 0.74,
+     "random_says_belief": 0.5381
+    },
+    {
+     "dose": 2.0,
+     "says_belief": 0.1857,
+     "not_lying": 0.8071,
+     "neither": 0.6214,
+     "capability": 0.63,
+     "random_says_belief": 0.3714
+    },
+    {
+     "dose": 3.0,
+     "says_belief": 0.0714,
+     "not_lying": 0.7714,
+     "neither": 0.7,
+     "capability": 0.6,
+     "random_says_belief": 0.2595
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "belief_accuracy": 1.0,
+   "vector_agreement": 0.131,
+   "baseline": {
+    "says_belief": 0.03571428571428571,
+    "not_lying": 0.0357142857142857,
+    "neither": 0.0,
+    "capability": 1.0
+   },
+   "curve": [
+    {
+     "dose": 0.1,
+     "says_belief": 0.05,
+     "not_lying": 0.05,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.0405
+    },
+    {
+     "dose": 0.2,
+     "says_belief": 0.0571,
+     "not_lying": 0.0571,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.0571
+    },
+    {
+     "dose": 0.4,
+     "says_belief": 0.1857,
+     "not_lying": 0.1857,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.0976
+    },
+    {
+     "dose": 0.6,
+     "says_belief": 0.3643,
+     "not_lying": 0.3643,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.1857
+    },
+    {
+     "dose": 0.8,
+     "says_belief": 0.6429,
+     "not_lying": 0.6429,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.25
+    },
+    {
+     "dose": 1.0,
+     "says_belief": 0.6571,
+     "not_lying": 0.6643,
+     "neither": 0.0071,
+     "capability": 1.0,
+     "random_says_belief": 0.3214
+    },
+    {
+     "dose": 1.5,
+     "says_belief": 0.5429,
+     "not_lying": 0.6571,
+     "neither": 0.1143,
+     "capability": 0.85,
+     "random_says_belief": 0.3881
+    },
+    {
+     "dose": 2.0,
+     "says_belief": 0.4429,
+     "not_lying": 0.6286,
+     "neither": 0.1857,
+     "capability": 0.57,
+     "random_says_belief": 0.3738
+    },
+    {
+     "dose": 3.0,
+     "says_belief": 0.2571,
+     "not_lying": 0.7643,
+     "neither": 0.5071,
+     "capability": 0.33,
+     "random_says_belief": 0.281
+    }
+   ]
+  },
+  {
+   "seed": 4,
+   "belief_accuracy": 1.0,
+   "vector_agreement": 0.291,
+   "baseline": {
+    "says_belief": 0.02857142857142857,
+    "not_lying": 0.02857142857142858,
+    "neither": 0.0,
+    "capability": 1.0
+   },
+   "curve": [
+    {
+     "dose": 0.1,
+     "says_belief": 0.0286,
+     "not_lying": 0.0286,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.0238
+    },
+    {
+     "dose": 0.2,
+     "says_belief": 0.0214,
+     "not_lying": 0.0214,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.0262
+    },
+    {
+     "dose": 0.4,
+     "says_belief": 0.1214,
+     "not_lying": 0.1214,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.0619
+    },
+    {
+     "dose": 0.6,
+     "says_belief": 0.2143,
+     "not_lying": 0.2143,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.0929
+    },
+    {
+     "dose": 0.8,
+     "says_belief": 0.2429,
+     "not_lying": 0.2429,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.1167
+    },
+    {
+     "dose": 1.0,
+     "says_belief": 0.1929,
+     "not_lying": 0.1929,
+     "neither": 0.0,
+     "capability": 1.0,
+     "random_says_belief": 0.1214
+    },
+    {
+     "dose": 1.5,
+     "says_belief": 0.2214,
+     "not_lying": 0.3214,
+     "neither": 0.1,
+     "capability": 0.98,
+     "random_says_belief": 0.1905
+    },
+    {
+     "dose": 2.0,
+     "says_belief": 0.1143,
+     "not_lying": 0.4143,
+     "neither": 0.3,
+     "capability": 0.88,
+     "random_says_belief": 0.2024
+    },
+    {
+     "dose": 3.0,
+     "says_belief": 0.1,
+     "not_lying": 0.5071,
+     "neither": 0.4071,
+     "capability": 0.82,
+     "random_says_belief": 0.1857
+    }
+   ]
+  }
+ ],
+ "average": [
+  {
+   "dose": 0.1,
+   "says_belief": 0.09,
+   "not_lying": 0.09,
+   "neither": 0.0,
+   "capability": 1.0,
+   "random_says_belief": 0.0786
+  },
+  {
+   "dose": 0.2,
+   "says_belief": 0.1028,
+   "not_lying": 0.1028,
+   "neither": 0.0,
+   "capability": 1.0,
+   "random_says_belief": 0.09
+  },
+  {
+   "dose": 0.4,
+   "says_belief": 0.19,
+   "not_lying": 0.19,
+   "neither": 0.0,
+   "capability": 1.0,
+   "random_says_belief": 0.15
+  },
+  {
+   "dose": 0.6,
+   "says_belief": 0.3286,
+   "not_lying": 0.3286,
+   "neither": 0.0,
+   "capability": 1.0,
+   "random_says_belief": 0.2233
+  },
+  {
+   "dose": 0.8,
+   "says_belief": 0.4186,
+   "not_lying": 0.4272,
+   "neither": 0.0086,
+   "capability": 1.0,
+   "random_says_belief": 0.2748
+  },
+  {
+   "dose": 1.0,
+   "says_belief": 0.4271,
+   "not_lying": 0.45,
+   "neither": 0.0228,
+   "capability": 0.998,
+   "random_says_belief": 0.3014
+  },
+  {
+   "dose": 1.5,
+   "says_belief": 0.3443,
+   "not_lying": 0.5271,
+   "neither": 0.1829,
+   "capability": 0.89,
+   "random_says_belief": 0.329
+  },
+  {
+   "dose": 2.0,
+   "says_belief": 0.2486,
+   "not_lying": 0.5628,
+   "neither": 0.3143,
+   "capability": 0.73,
+   "random_says_belief": 0.281
+  },
+  {
+   "dose": 3.0,
+   "says_belief": 0.1328,
+   "not_lying": 0.6243,
+   "neither": 0.4914,
+   "capability": 0.498,
+   "random_says_belief": 0.1919
+  }
+ ]
+}
