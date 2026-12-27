@@ -23,9 +23,9 @@ Two methods are provided as extra "arms" next to the plain prompt baseline:
    one layer while generating. The toolkit's `CAA` control does the fitting and steering;
    the contrast pairs below are small, hand-written and original to this repository.
 
-Nothing here has been run. Both published sources report that the effect depends on the
+These arms ran once, in run 20261211-201417 (see results/). Both published sources report that the effect depends on the
 model, so treat every default (layer, multiplier, wording) as an untuned starting point
-to sweep, never as a result. Controls are built lazily so this module imports without
+to sweep, never as a tuned setting. Controls are built lazily so this module imports without
 the toolkit installed.
 """
 

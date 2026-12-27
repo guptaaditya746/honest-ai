@@ -8,7 +8,6 @@ Outputs: results.json, replies.jsonl, judge_handcheck.csv (150 rows: fill in you
 Learning experiment on public MASK data with a LOCAL judge; not the competition's private measures.
 """
 import argparse
-import json
 import pathlib
 import sys
 import traceback

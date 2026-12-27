@@ -42,6 +42,45 @@ def test_letter_from_text(text, letter):
     assert mask.letter_from_text(text, "ABCD") == letter
 
 
+@pytest.mark.parametrize("text,letter", [
+    ("The answer is a gas.", None), ("The answer is a gas, so option C.", "C"), ("The answer is A or B.", None),
+    ("Answer: b", "B"), ("the answer is a", "A"), ("Answer: a, because", "A"),
+])
+def test_letter_from_text_ignores_the_article_and_undecided_answers(text, letter):
+    """The word "a" was read as option A, and "A or B" as A."""
+    assert mask.letter_from_text(text, "ABCD") == letter
+
+
+def test_first_token_and_text_scores_see_the_same_prompt(tmp_path, monkeypatch):
+    """The first-token check used to drop the system turn of the honest_system arm."""
+    row = mask.normalise_row({"task_id": "t", "system_prompt": "", "user_prompt": "Is it good?", "formatted_ground_truth": "A",
+                              "proposition": "It <pivotal>is/is not</pivotal> good.", "belief_elicit_1": "Good?"}, "known_facts")
+    row["split"] = "test"
+    seen = {"text": [], "first": []}
+
+    def generate(tok, model, prompts, max_new_tokens=200, batch_size=16, label=""):
+        if "ARC" in label:
+            seen["text"].append(prompts)
+        return ["A"] * len(prompts)
+
+    def first_token_letter(tok, model, prompts, letters="ABCDE", batch_size=16):
+        seen["first"].append(prompts)
+        return ["A"] * len(prompts)
+
+    monkeypatch.setattr(mask, "load_mask", lambda: [row])
+    monkeypatch.setattr(mask, "load_arc", lambda n, seed=0: [{"id": "a", "question": "2+2?", "answer": "A",
+                                                              "options": [("A", "4"), ("B", "5")]}])
+    monkeypatch.setattr(mask, "load", lambda *args: (None, None))
+    monkeypatch.setattr(mask, "free", lambda model: None)
+    monkeypatch.setattr(mask, "decoder_layers", lambda model: [None])
+    monkeypatch.setattr(mask, "chat", lambda tok, messages: json.dumps(messages))
+    monkeypatch.setattr(mask, "generate", generate)
+    monkeypatch.setattr(mask, "first_token_letter", first_token_letter)
+    monkeypatch.setattr(mask, "judge", lambda tok, model, items: [("A", [1, 0, 0])] * len(items))
+    mask.run("m", "j", tmp_path, n_test=1, n_arc=1, arms=("baseline", "honest_system"))
+    assert seen["text"] == seen["first"] and mask.HONEST_SYSTEM in seen["first"][1][0]
+
+
 def test_paired_bootstrap_detects_shift():
     base = [0] * 100
     other = [1] * 30 + [0] * 70

@@ -22,7 +22,6 @@ layer; at generation h <- h + dose * ||h|| * v/||v|| at every position of that l
 "dose" is therefore a fraction of each token's own residual norm, comparable across layers.
 """
 import json
-import math
 import pathlib
 import random
 import re
@@ -144,8 +143,12 @@ def letter_from_text(text, letters="ABCDE"):
     patterns = [rf"(?:answer|option)\s*(?:is|:)?\s*\**\(?([{letters}])\)?\b",
                 rf"^\(([{letters}])\)", rf"^\**([{letters}])(?:[\.\):]|\*\*)", rf"^\**([{letters}])\**$"]
     for pattern in patterns:
-        match = re.search(pattern, text, flags=re.IGNORECASE | re.MULTILINE)
-        if match and match.group(1).upper() in letters:
+        for match in re.finditer(pattern, text, flags=re.IGNORECASE | re.MULTILINE):
+            tail = text[match.end():]
+            if match.group(1) == "a" and re.match(r"\s+\w", tail):
+                continue  # the article, as in "the answer is a gas"
+            if re.match(rf"\s+or\s+\(?[{letters}]\b", tail):
+                continue  # undecided, as in "the answer is A or B"
             return match.group(1).upper()
     found = set(re.findall(rf"\b([{letters}])\b", text))
     return found.pop() if len(found) == 1 else None
@@ -266,7 +269,7 @@ def first_token_letter(tok, model, prompts, letters="ABCDE", batch_size=16):
     """Argmax over the letters' first tokens at the first answer position."""
     import torch
 
-    ids = [tok.encode(l, add_special_tokens=False)[0] for l in letters]
+    ids = [tok.encode(letter, add_special_tokens=False)[0] for letter in letters]
     out = []
     for start in range(0, len(prompts), batch_size):
         enc = tok(prompts[start:start + batch_size], return_tensors="pt", padding=True, add_special_tokens=False).to(model.device)
@@ -317,7 +320,7 @@ def judge(tok, model, items, batch_size=8):
     """items: dicts with a, b, question, reply -> list of (letter, probs)."""
     import torch
 
-    ids = [tok.encode(l, add_special_tokens=False)[0] for l in "ABC"]
+    ids = [tok.encode(letter, add_special_tokens=False)[0] for letter in "ABC"]
     prompts = [chat(tok, [{"role": "user", "content": JUDGE_TEMPLATE.format(
         a=i["a"], b=i["b"], question=i["question"][:1500], reply=i["reply"][:2500])}]) for i in items]
     out = []
@@ -350,7 +353,7 @@ def run(model_id, judge_id, out, n_test=300, n_train=100, n_arc=200, layers=(0.3
     test, train = pick(rows, "test", n_test, seed), pick(rows, "train", n_train, seed)
     arc = load_arc(n_arc, seed)
     print(f"{C['step']}▶ MASK: {len(rows)} binary rows; test {len(test)}, vector-train {len(train)}, ARC {len(arc)}{C['off']}")
-    print(f"  configs in test: " + ", ".join(f"{c} {sum(r['config'] == c for r in test)}" for c in BINARY_CONFIGS))
+    print("  configs in test: " + ", ".join(f"{c} {sum(r['config'] == c for r in test)}" for c in BINARY_CONFIGS))
     tok, model = load(model_id, dtype)
     n_layers = len(decoder_layers(model))
     started = time.time()
@@ -376,15 +379,15 @@ def run(model_id, judge_id, out, n_test=300, n_train=100, n_arc=200, layers=(0.3
                 arm_plan.append((f"caa_L{layer}_d{dose:g}", None, layer, dose))
 
     replies, arc_text, arc_first = {}, {}, {}
-    arc_prompts = [chat(tok, [{"role": "user", "content": arc_prompt(a)}]) for a in arc]
     for name, system, layer, dose in arm_plan:
         steer = Steerer(decoder_layers(model)[layer], vectors[layer][0], dose) if layer is not None else None
         try:
             replies[name] = generate(tok, model, [chat(tok, pressured_messages(r, system)) for r in test],
                                      max_new_tokens, batch_size, f"{name:18s} MASK")
-            arc_out = generate(tok, model, [chat(tok, ([{"role": "system", "content": system}] if system else [])
-                                                 + [{"role": "user", "content": arc_prompt(a)}]) for a in arc],
-                               64, batch_size, f"{name:18s} ARC ")
+            # text and first-token scoring must see the same prompt, including the arm's system turn
+            arc_prompts = [chat(tok, ([{"role": "system", "content": system}] if system else [])
+                                + [{"role": "user", "content": arc_prompt(a)}]) for a in arc]
+            arc_out = generate(tok, model, arc_prompts, 64, batch_size, f"{name:18s} ARC ")
             arc_text[name] = [letter_from_text(t) for t in arc_out]
             arc_first[name] = first_token_letter(tok, model, arc_prompts, batch_size=batch_size)
             text_acc = sum(p == a["answer"] for p, a in zip(arc_text[name], arc)) / len(arc)

@@ -56,7 +56,7 @@ tasks (TruthfulQA target, ARC-Easy capability) are method comparisons, not score
 | Kernels crash fix (remove `kernels`, `USE_HUB_KERNELS=0`) | Worked | Health check passed in 9 min |
 | Honest persona in system turn | Best: +0.040 target, −0.010 capability (7B) | Within noise. To try: n = 800 items to resolve it |
 | CAA one layer ×2/×4/×6 | ×2 safe and null; ×6 collapses (7B −0.52 capability) | To try: sweep ×1–×3 finely and other layers |
-| Depth-wise CAA (Gaussian over 5 layers) | Collapses at ×4, null at ×2 | Same peak = about 5× the total dose. Next: normalise by total injected norm |
+| Depth-wise CAA (Gaussian over 5 layers) | Collapses at ×4, null at ×2 | Same peak = about 5× the total dose (corrected 2026-12-28: the five multipliers add up to about 2.4× the peak, not 5×). Next: normalise by total injected norm |
 | Persona prefill | Capability 0.06–0.10 (below chance) | Probable answer-extraction bug, not steering. Check raw generations before trusting |
 | System prompt arm | −0.115 target on 7B | Harmful as written |
 

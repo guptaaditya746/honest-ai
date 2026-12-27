@@ -2,7 +2,7 @@
 
 `SteeringEval` builds, steers, evaluates and releases one pipeline at a time, resumes
 from Inspect logs, and scores every arm on the identical samples, which is what a
-paired comparison needs. This module only wires it up; nothing here has been run.
+paired comparison needs. This module only wires it up. It produced run 20261211-201417 (see results/).
 """
 
 DEFAULT_INSTRUCTION = (

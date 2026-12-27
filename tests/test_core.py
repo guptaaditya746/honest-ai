@@ -1,4 +1,4 @@
-"""Pure-Python checks, written without being run."""
+"""Pure-Python checks of the scores, the arms and the depth-wise schedule."""
 import pytest
 
 from honest_ai.evaluation import evaluate_pairs

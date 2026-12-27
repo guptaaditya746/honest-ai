@@ -5,12 +5,20 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "honest-ai"
 version = "0.1.0"
+description = "Can prompting or activation steering make a language model more honest without making it less capable?"
 requires-python = ">=3.10"
-dependencies = ["kedro>=0.19,<1.0"]
+dependencies = ["kedro>=0.19,<1.0", "numpy>=1.24"]
 
 [project.optional-dependencies]
+# the toy demo: a tiny transformer trained on the CPU, no downloads
+demo = ["torch>=2.2", "transformers>=4.56", "jinja2>=3.1", "matplotlib>=3.7"]
+# the MASK harness (scripts/run_mask.py); it downloads models and data at run time
+mask = ["torch>=2.2", "transformers>=4.56", "jinja2>=3.1", "accelerate>=0.30", "pyarrow>=14", "huggingface_hub>=0.20"]
+# the paired run with the official toolkit; these need Python 3.12+
 steering = ["steerability @ git+https://github.com/generative-computing/steerability.git"]
 evaluation = ["inspect-ai>=0.3.262,<0.4.0", "inspect-evals>=0.18.0,<1.0.0"]
+# everything the tests, the linter and the demo need
+dev = ["honest-ai[demo]", "pytest>=7", "ruff>=0.5"]
 
 [tool.kedro]
 package_name = "honest_ai"
@@ -20,3 +28,13 @@ source_dir = "src"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]  # real mistakes only, no style rewrites
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]

@@ -1,0 +1,2 @@
+# Kedro sends usage statistics by default and writes a project id into pyproject.toml.
+consent: false

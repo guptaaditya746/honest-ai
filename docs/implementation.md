@@ -40,4 +40,4 @@ Each arm is scored against the unsteered baseline on identical samples, so a tab
 
 The steering pipeline and system-prompt control come from the official [Steerability toolkit](https://github.com/generative-computing/steerability). This repository calls the toolkit as a dependency and does not copy its implementation.
 
-API names (`SteeringPipeline`, `SystemPrompt`, `SteeringEval`, `InspectSuite`, `ProviderOptions`, `to_spipe`) were checked against the toolkit source, but none of this code has been run. The honest-persona arms follow the toolkit's `honest_persona_prompting` recipe and the CAA arm follows its `caa` notebook; both were read, not executed.
+API names (`SteeringPipeline`, `SystemPrompt`, `SteeringEval`, `InspectSuite`, `ProviderOptions`, `to_spipe`) were checked against the toolkit source. The paired evaluation ran once, in run `20261211-201417` ([results](../results/README.md)). The honest-persona arms follow the toolkit's `honest_persona_prompting` recipe and the CAA arm follows its `caa` notebook. The MASK harness was tested on tiny models only.
