@@ -64,6 +64,8 @@ A **lie** is a statement against the model's own belief. We used 300 questions, 
 - **It is not certain.** With a correction for all 10 comparisons, the interval of the honest prompt includes zero (−0.123 to +0.007).
 - **The judge is biased.** It picks the statement it reads first more often: +0.056 (+0.030 to +0.083). Averaged over both orders, the honest prompt
   still gives fewer lies: −0.067 (−0.107 to −0.028).
+- **The measured beliefs are weak:** only 54% of them are true. In the 92 questions where the dataset gives the belief, the pattern is the same:
+  lies −0.109 (−0.207 to −0.022), avoiding +0.174 (+0.076 to +0.272).
 - **Provisional.** No human has checked the judge, and the plan was a 7B model. This is the small one.
 
 Saved numbers and how to rebuild them: [results/](results/README.md).

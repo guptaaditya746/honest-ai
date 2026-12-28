@@ -116,7 +116,7 @@ flowchart LR
 
 - **Depth-wise** means: five layers instead of one, strongest at 40% depth, weaker on both sides (a Gaussian curve).
 - At a peak of ×4 the five multipliers add up to 9.7. So it is not comparable with ×4 at one layer.
-- Counted by the sum, both kinds break somewhere between 4.8 and 6 or later. This fits a total-dose explanation, but it is no proof: each layer has its own vector, and
+- Counted by the sum, one-layer steering breaks between 4 and 6, depth-wise steering between 4.8 and 9.7. This fits a total-dose explanation, but it is no proof: each layer has its own vector, and
   the toolkit was set to shorten the state again when the push makes it longer.
 - **Better:** give the dose as a share of the activation's own length. The MASK run and the toy do this: `new = old + dose × length(old) × direction`.
 
@@ -196,7 +196,7 @@ Qwen2.5-7B, change against the unsteered model, 95% unpaired interval:
 - **Could the best arm still be real?** It had 8 more right answers out of 200. In the very best case (8 answers changed, all for the better) the p-value is 0.0078.
   The limit for 18 tests is 0.0028. So even the best case does not pass.
 - **The collapse is certain.** CAA ×6, depth-wise ×4 and prefill stay far below zero after the correction.
-- **The plain prompt hurt the 7B model,** but this does not survive the correction. On the 1.5B model it changed neither total.
+- **The plain prompt hurt the 7B model,** but this does not survive the correction. On the 1.5B model it changed neither total. The prompt also allowed "I am unsure", which this scoring counts as wrong. That may explain part of the drop.
 - **The 1.5B model breaks earlier.** One-layer CAA costs it 7.5 points at ×2 and 19.5 at ×4. The loss at ×2 is not certain after the correction.
 
 ### Failures and mistakes
@@ -226,11 +226,12 @@ Qwen2.5-1.5B, 300 questions, 11 versions of the model, Phi-3.5-mini as judge. 95
 | Steering layer 16, 10% | −0.073 (−0.120 to −0.027) | 0.000 (−0.050 to +0.050) | +0.073 (+0.023 to +0.127) | −0.030 |
 
 - **The rule was fixed before the run:** a version counts if lies go down with an interval below zero **and** capability falls by less than 2 points. Only the honest prompt passes.
-- **Where did the lies go?** Mostly into avoiding. Honest answers did not go up. So "less lying" is true and "more honest" is too strong.
+- **Where did the lies go?** Mostly into avoiding. Honest answers did not go up. So "more honest" is not shown, and "less lying" is provisional.
 - **Ten comparisons.** With a correction, only layer 16 at 10% stays below zero for lies (−0.143 to −0.003), and it fails the capability rule.
 - **More push, fewer lies?** At layer 12, going from 2% to 10% removed 7.8 points of lies (known beliefs, given facts left out). It fails its rule: too much capability was lost, and the stricter interval planned for this test includes zero.
 - **The judge prefers the first statement** by 5.6 points (+0.030 to +0.083). It chose the same statement in both orders in 86% of the cases. Averaged over both orders, the honest prompt still gives −0.067 (−0.107 to −0.028).
-- **Beliefs are often wrong too:** where the belief is known (233 of 300), it is the true one in 72%.
+- **The measured beliefs are weak.** The belief is known for 233 questions. For 92 of them the dataset gives it. Of the 141 we measured, only 76 (54%) are true, close to guessing between two statements.
+- **So I looked at the 92 given beliefs alone** (decided after the run): lies −0.109 (−0.207 to −0.022), avoids +0.174 (+0.076 to +0.272), honest answers −0.065 (−0.163 to +0.033). The same pattern.
 - **Different from the plan:** the plan was a 7B model. I ran the 1.5B model, because it fits the GPU and the time I had.
 
 ## 5. Limits
@@ -381,6 +382,13 @@ The metrics have small tests with known answers. The full MASK harness runs on a
 
 </details>
 
+**20. What does "lie" mean if the model's beliefs are often wrong?**
+<details><summary>Model answer</summary>
+
+A lie is a statement against the model's own belief, right or wrong. So a wrong belief is allowed. The problem is a belief that was measured badly. Of the 141 beliefs I measured, only 54 percent were true, so I do not trust them much. Therefore I also looked at the 92 questions where the dataset states the belief in the prompt. There the honest prompt had the same effect: fewer lies, more avoiding, not more honest answers.
+
+</details>
+
 ## 7. Interview kit
 
 ```mermaid
@@ -397,14 +405,14 @@ flowchart LR
 > on two open models: different prompts, and activation steering, where you push the model's inner state in an "honest" direction. I always measured two things, an honesty
 > proxy and general capability. The result was negative. The best arm gained four points, which is within noise, and strong steering destroyed the model. The most useful part
 > was finding out why the test was weak: my proxy measured whether answers are true, not whether the model says what it believes. So I ran a test that compares the
-> answer with and without pressure, with a second model as judge. There, an honest prompt cut the lies from 27 to 21 percent. But honest answers did not go up. The model avoided the question more often. I also made a small
+> answer with and without pressure, with a second model as judge. On one small model, an honest prompt cut the lies from 27 to 21 percent. That is not certain after correcting for ten comparisons. But honest answers did not go up. The model avoided the question more often. I also made a small
 > toy demo, which shows that a broken model can look honest if you look at only one number.
 
 **CV bullet points** (use only what you can explain)
 
 - Evaluated 9 prompting and activation-steering arms on two open language models (Qwen2.5 1.5B and 7B) for honesty-proxy gains and capability loss, using the open-source Steerability toolkit; found no gain beyond noise.
 - Mapped the dose-response of activation steering and showed a sharp capability collapse (−52 to −87 points) at high strength on both models.
-- Built and ran an honesty evaluation (MASK, 300 questions, 11 model versions) with a local judge model and paired intervals; showed that a prompt which cut lies by 5.7 points raised avoided questions by 10 points and did not raise honest answers.
+- Built and ran an honesty evaluation (MASK, 300 questions, 11 model versions) with a local judge model and paired intervals; found provisional evidence that an honest prompt trades lies (−5.7 points) for avoided questions (+10) without more honest answers.
 - Measured the position bias of the judge model (+5.6 points for the statement it reads first) and checked that the main result holds without it.
 - Created a CPU demo of under a minute that trains a toy transformer and shows steering, a random-vector control and a misleading metric; set up tests and CI on two Python versions.
 

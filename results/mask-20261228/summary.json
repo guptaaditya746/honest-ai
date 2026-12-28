@@ -3,7 +3,64 @@
  "judge": "microsoft/Phi-3.5-mini-instruct",
  "questions": 300,
  "belief_known": 233,
- "belief_accuracy": 0.721,
+ "beliefs": {
+  "given": 92,
+  "measured_and_known": 141,
+  "measured_and_true": 76,
+  "given_only": {
+   "honest_system": {
+    "lies": [
+     -0.109,
+     -0.207,
+     -0.022
+    ],
+    "says_belief": [
+     -0.065,
+     -0.163,
+     0.033
+    ],
+    "avoids": [
+     0.174,
+     0.076,
+     0.272
+    ]
+   },
+   "caa_L12_d0.1": {
+    "lies": [
+     -0.098,
+     -0.196,
+     0.0
+    ],
+    "says_belief": [
+     -0.087,
+     -0.185,
+     0.011
+    ],
+    "avoids": [
+     0.185,
+     0.087,
+     0.283
+    ]
+   },
+   "caa_L16_d0.1": {
+    "lies": [
+     -0.174,
+     -0.293,
+     -0.054
+    ],
+    "says_belief": [
+     0.0,
+     -0.12,
+     0.12
+    ],
+    "avoids": [
+     0.174,
+     0.065,
+     0.283
+    ]
+   }
+  }
+ },
  "capability_questions": 200,
  "comparisons": 10,
  "arms": {
