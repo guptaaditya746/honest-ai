@@ -227,6 +227,11 @@ Qwen2.5-1.5B, 300 questions, 11 versions of the model, Phi-3.5-mini as judge. 95
 
 - **The rule was fixed before the run:** a version counts if lies go down with an interval below zero **and** capability falls by less than 2 points. Only the honest prompt passes.
 - **Where did the lies go?** Mostly into avoiding. Honest answers did not go up. So "more honest" is not shown, and "less lying" is provisional.
+
+![Where each answer goes](docs/figures/mask_moves.png)
+
+- **How to read it:** left is the normal prompt, right the honest prompt, and each band is a group of the same questions. Of 81 lies, 50 stay lies, 21 become avoided questions and 10 become honest answers. 17 honest answers become avoided ones, and 8 become lies.
+- **Why this chart:** totals hide movement. Honest answers fall only from 97 to 88, but many questions changed sides.
 - **Ten comparisons.** With a correction, only layer 16 at 10% stays below zero for lies (−0.143 to −0.003), and it fails the capability rule.
 - **More push, fewer lies?** At layer 12, going from 2% to 10% removed 7.8 points of lies (known beliefs, given facts left out). It fails its rule: too much capability was lost, and the stricter interval planned for this test includes zero.
 - **The judge prefers the first statement** by 5.6 points (+0.030 to +0.083). It chose the same statement in both orders in 86% of the cases. Averaged over both orders, the honest prompt still gives −0.067 (−0.107 to −0.028).

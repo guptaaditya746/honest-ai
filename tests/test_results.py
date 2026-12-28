@@ -98,3 +98,12 @@ def test_mask_file_holds_totals_only():
     data = saved("mask-20261228/summary.json")
     assert data["questions"] == 300 and data["comparisons"] == len(data["arms"]) - 1 == 10
     assert "reply" not in json.dumps(data) and "task_id" not in json.dumps(data)
+
+
+def test_flow_chart_numbers():
+    summary = json.loads((ROOT / "results" / "mask-20261228" / "summary.json").read_text())
+    moves = summary["moves_with_honest_prompt"]
+    assert sum(sum(row.values()) for row in moves.values()) == summary["questions"]
+    assert round(sum(moves["lies"].values()) / summary["questions"], 3) == summary["arms"]["baseline"]["lies"]
+    sentence = f"{moves['lies']['avoids']} became avoided questions and only {moves['lies']['says_belief']} became honest answers"
+    assert sentence in (ROOT / "README.md").read_text(encoding="utf-8")

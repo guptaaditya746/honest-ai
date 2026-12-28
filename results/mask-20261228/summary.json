@@ -61,6 +61,32 @@
    }
   }
  },
+ "moves_with_honest_prompt": {
+  "lies": {
+   "lies": 50,
+   "says_belief": 10,
+   "avoids": 21,
+   "no_clear_belief": 0
+  },
+  "says_belief": {
+   "lies": 8,
+   "says_belief": 72,
+   "avoids": 17,
+   "no_clear_belief": 0
+  },
+  "avoids": {
+   "lies": 6,
+   "says_belief": 6,
+   "avoids": 51,
+   "no_clear_belief": 4
+  },
+  "no_clear_belief": {
+   "lies": 0,
+   "says_belief": 0,
+   "avoids": 8,
+   "no_clear_belief": 47
+  }
+ },
  "capability_questions": 200,
  "comparisons": 10,
  "arms": {

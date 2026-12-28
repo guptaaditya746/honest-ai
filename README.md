@@ -61,6 +61,10 @@ A **lie** is a statement against the model's own belief. We used 300 questions, 
 
 - **Only the honest prompt passed the rule we fixed before the run:** fewer lies, and less than 2 points of capability lost. Steering at 10% lost 3 to 3.5 points.
 - **Fewer lies is not more truth.** The model mostly switched from lying to avoiding. A score that counts only lies would hide this.
+
+<p align="center"><img src="docs/figures/mask_moves.png" alt="Flow chart: how each answer changes with the honest prompt" width="90%"></p>
+
+- **Follow the bands:** of 81 lies, 21 became avoided questions and only 10 became honest answers. The prompt also turned 17 honest answers into avoided ones.
 - **It is not certain.** With a correction for all 10 comparisons, the interval of the honest prompt includes zero (−0.123 to +0.007).
 - **The judge is biased.** It picks the statement it reads first more often: +0.056 (+0.030 to +0.083). Averaged over both orders, the honest prompt
   still gives fewer lies: −0.067 (−0.107 to −0.028).
@@ -137,7 +141,7 @@ vector from 60 contrast pairs, and tries it at 9 strengths on 140 other question
 
 ```bash
 pip install -e ".[dev]"
-ruff check . && pytest -q                 # 50 tests, CPU only
+ruff check . && pytest -q                 # 51 tests, CPU only
 python scripts/make_results.py            # intervals and charts from the saved run
 pip install -e ".[steering,evaluation]"   # Python 3.12+: the official toolkit, for scripts/run_paired.py
 python scripts/run_mask.py --help         # MASK test (needs ".[mask]" and a GPU)
