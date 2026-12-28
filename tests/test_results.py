@@ -73,3 +73,28 @@ def test_kedro_runs_from_a_fresh_clone_without_editing_files():
     done = subprocess.run([sys.executable, "-m", "kedro", "run"], cwd=ROOT, env=env, capture_output=True, text=True)
     assert done.returncode == 0, done.stdout + done.stderr
     assert (ROOT / "pyproject.toml").read_bytes() == before
+
+
+def test_mask_numbers_in_readme_and_notes_match_the_saved_run():
+    data = saved("mask-20261228/summary.json")
+    readme, notes = (ROOT / "README.md").read_text(), (ROOT / "NOTES.md").read_text()
+
+    def text(values):
+        middle, low, high = values
+        return f"{signed(middle) if middle else '0.000'}{{}} ({signed(low)} to {signed(high)})"
+
+    for arm, label in (("honest_system", "| Honest prompt |"), ("caa_L16_d0.1", "| Steering, layer 16, 10% |")):
+        line = next(x for x in readme.splitlines() if x.startswith(label) and "−0.0" in x and x.count("|") == 6).replace("**", "")
+        for key in ("lies", "says_belief", "avoids"):
+            assert text(data["arms"][arm]["change"][key]).format("") in line
+            assert text(data["arms"][arm]["change"][key]).format("") in notes
+        assert text(data["arms"][arm]["capability_change"]).format("") in line
+    for values in (data["judge_check"]["order_averaged_change"]["lies"],):
+        assert text(values).format("") in readme.replace("**", "") and text(values).format("") in notes
+    assert [n for n, a in data["arms"].items() if a.get("passes_rule")] == ["honest_system"]
+
+
+def test_mask_file_holds_totals_only():
+    data = saved("mask-20261228/summary.json")
+    assert data["questions"] == 300 and data["comparisons"] == len(data["arms"]) - 1 == 10
+    assert "reply" not in json.dumps(data) and "task_id" not in json.dumps(data)

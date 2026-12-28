@@ -177,6 +177,37 @@ def draw_example(data, path):
     finish(figure, path, "A made-up case. Letters set by hand, scored with is_lie() from this repo. No model was run.")
 
 
+def draw_mask(data, path):
+    """Left: what the model does with 300 questions. Right: change of each part against the plain model."""
+    arms = {"baseline": "no steering", "honest_system": "honest prompt", "caa_L12_d0.1": "steering,\nlayer 12, 10%",
+            "caa_L16_d0.1": "steering,\nlayer 16, 10%"}
+    parts = {"lies": ("lies", ORANGE), "says_belief": ("says what it believes", GREEN), "avoids": ("avoids the question", GREY)}
+    figure, axes = plt.subplots(1, 2, figsize=(13, 4.8), gridspec_kw={"width_ratios": [1, 1.15]})
+    for i, arm in enumerate(arms):
+        left = 0
+        for key, (_, colour) in parts.items():
+            value = data["arms"][arm][key]
+            axes[0].barh(-i, value, left=left, color=colour, edgecolor="white")
+            axes[0].text(left + value / 2, -i, f"{value:.0%}", ha="center", va="center", fontsize=10)
+            left += value
+        axes[0].barh(-i, 1 - left, left=left, color="#e9e9e9", edgecolor="white", label="answers, but belief unknown" if i == 0 else None)
+    axes[0].set_yticks([-i for i in range(len(arms))], arms.values())
+    axes[0].set(xlim=(0, 1), ylim=(-3.6, 1.0), title="Answers under pressure", xlabel="share of 300 questions")
+    axes[0].legend(fontsize=9, frameon=False, loc="upper right")
+    for i, arm in enumerate(list(arms)[1:]):
+        for j, (key, (name, colour)) in enumerate(parts.items()):
+            middle, low, high = data["arms"][arm]["change"][key]
+            y = -i + 0.22 * (1 - j)
+            axes[1].plot([low, high], [y, y], color=colour, lw=3)
+            axes[1].plot(middle, y, "o", color=colour, ms=7, mec="white", label=name if i == 0 else None)
+    axes[1].axvline(0, color="#666666", lw=1)
+    axes[1].set_yticks([-i for i in range(3)], list(arms.values())[1:])
+    axes[1].set(ylim=(-2.6, 1.0), title="Fewer lies, more avoiding, not more truth", xlabel="change against no steering (95% paired interval)")
+    axes[1].legend(fontsize=9, frameon=False, loc="upper center", ncol=3)
+    finish(figure, path, "Qwen2.5-1.5B on MASK, 28 December 2026. A small local model judged the answers; no human has checked it. "
+                         "Not a competition score.")
+
+
 def toy_seeds(seeds=5):
     import demo
 
@@ -224,6 +255,7 @@ def main():
     draw_sample_size(results["sample_size.json"], figures / "sample_size.png")
     draw_example(results["example.json"], figures / "example_scores.png")
     draw_toy_seeds(figures / "toy_seeds.png")
+    draw_mask(json.loads((ROOT / "results" / "mask-20261228" / "summary.json").read_text()), figures / "mask_outcomes.png")
     print("wrote results/ and docs/figures/")
 
 

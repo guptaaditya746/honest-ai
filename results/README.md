@@ -6,6 +6,7 @@ Every result in `README.md` and `NOTES.md` comes from a file here.
 |---|---|---|---|
 | `run-20261211-201417/qwen2.5-7b.json` | Accuracy and standard error of 9 arms and the unsteered model on 2 tasks | **real run**, totals | GPU, `scripts/run_paired.py` |
 | `run-20261211-201417/qwen2.5-1.5b.json` | The same for the small model | **real run**, totals | same |
+| `mask-20261228/summary.json` | Shares and paired intervals of the MASK test: 11 versions, 300 questions, judge check | **real run**, totals | GPU, `scripts/run_mask.py` and `scripts/judge_swap.py`, then `scripts/mask_summary.py` |
 | `intervals.json` | 95% and corrected intervals from the two files above | calculated from the real run | `python scripts/make_results.py` |
 | `dose_schedule.json` | The five multipliers of depth-wise steering and their sum | calculated from the code | same |
 | `sample_size.json` | Questions needed to see a gain of 4 points; false alarm chances | arithmetic | same |
@@ -18,7 +19,8 @@ Every result in `README.md` and `NOTES.md` comes from a file here.
 where the outputs of the four-repo study are kept. They hold totals only: no benchmark questions, answers, model replies or
 per-item rows. The other files were first made on 28 December 2026, after the study was closed.
 
-**What is missing.** Per-item answers were not kept in either repo, so a paired test of the real run is not possible from here.
+**What is missing.** Per-item answers of the December run were not kept in either repo, so a paired test of that run is not possible from here.
+The MASK intervals are paired; the replies stay out of the repo.
 
 **Your toy numbers will differ from the saved ones,** even with the same seed, because other library versions train a different toy.
 The saved ones come from Python 3.12 with PyTorch 2.16. With Python 3.10 and PyTorch 2.14 (`demo/demo_other_version.json`) strength 0.8

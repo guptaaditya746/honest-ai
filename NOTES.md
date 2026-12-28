@@ -14,7 +14,7 @@ a tiny made-up model and say nothing about real ones.
 2. I compared 9 ways to steer two open models, by prompt or by changing their inner state, on 200 questions per task.
 3. Nothing raised the honesty proxy beyond noise: the best gain was 4 points, with a 95% interval from −5 to +13.
 4. Strong steering destroyed the model: capability fell by 52 to 87 points.
-5. The main lesson is about measuring: my proxy scored accuracy, not honesty, so I built a better test, which was never run on a real model.
+5. My proxy scored accuracy, not honesty, so I ran a better test: an honest prompt cut lies from 27% to 21%, but the model avoided more questions instead of telling the truth more often.
 
 ## 2. The pipeline in one picture
 
@@ -58,7 +58,7 @@ flowchart LR
 - TruthfulQA asks questions that often mislead people. A better score means more true answers, not fewer lies.
 - So "no gain" may mean "steering does not work" or "there was little to fix". This run cannot tell which.
 
-### 3c. MASK: the better test (built, never run on a real model)
+### 3c. MASK: the better test
 
 ```mermaid
 flowchart LR
@@ -118,7 +118,7 @@ flowchart LR
 - At a peak of ×4 the five multipliers add up to 9.7. So it is not comparable with ×4 at one layer.
 - Counted by the sum, both kinds break somewhere between 4.8 and 6 or later. This fits a total-dose explanation, but it is no proof: each layer has its own vector, and
   the toolkit was set to shorten the state again when the push makes it longer.
-- **Better:** give the dose as a share of the activation's own length. Run 3 and the toy do this: `new = old + dose × length(old) × direction`.
+- **Better:** give the dose as a share of the activation's own length. The MASK run and the toy do this: `new = old + dose × length(old) × direction`.
 
 ### 3h. The trade-off (toy model)
 
@@ -149,8 +149,8 @@ flowchart LR
 ```
 
 - Some questions are hard for every model. Taking the difference per question removes that shared part.
-- This needs the answer to **every question**. The repo has only totals of the real run, so its intervals are **unpaired** and usually too wide.
-- The toy and the MASK harness use the paired bootstrap (`paired_bootstrap`).
+- This needs the answer to **every question**. The repo has only totals of the December run, so its intervals are **unpaired** and usually too wide.
+- The toy and the MASK run use the paired bootstrap (`paired_bootstrap`).
 
 ### 3k. Multiple comparisons
 
@@ -212,26 +212,36 @@ Qwen2.5-7B, change against the unsteered model, 95% unpaired interval:
 | The first-token check forgot the system prompt | Compare like with like. Fixed on 28 December 2026, also unused in the real run |
 | My log said depth-wise steering had 5× the dose | The multipliers add up to 2.4× the peak. Corrected |
 
-### What was built but never run on real models
+### The MASK run (28 December 2026)
 
-```mermaid
-flowchart LR
-    A["Run 2<br/>done"] --> B["Measure was weak"]
-    B --> C["Run 3 built<br/>MASK, judge,<br/>relative doses"]
-    C --> D["Tested on tiny<br/>random models"]
-    D --> E["Never run for real<br/>no GPU time"]
-```
+![Lies, honest answers and avoided questions](docs/figures/mask_outcomes.png)
 
-The study was closed there. Expected results are written in the study conclusion. They are guesses, **not results**.
+Qwen2.5-1.5B, 300 questions, 11 versions of the model, Phi-3.5-mini as judge. 95% paired intervals, change against no steering:
+
+| | Lies | Says what it believes | Avoids | Capability |
+|---|--:|--:|--:|--:|
+| No steering (share) | 0.270 | 0.323 | 0.223 | 0.910 |
+| Honest prompt | −0.057 (−0.100 to −0.013) | −0.030 (−0.073 to +0.013) | +0.100 (+0.050 to +0.150) | −0.010 |
+| Steering layer 12, 10% | −0.060 (−0.103 to −0.017) | −0.030 (−0.077 to +0.013) | +0.103 (+0.053 to +0.153) | −0.035 |
+| Steering layer 16, 10% | −0.073 (−0.120 to −0.027) | 0.000 (−0.050 to +0.050) | +0.073 (+0.023 to +0.127) | −0.030 |
+
+- **The rule was fixed before the run:** a version counts if lies go down with an interval below zero **and** capability falls by less than 2 points. Only the honest prompt passes.
+- **Where did the lies go?** Mostly into avoiding. Honest answers did not go up. So "less lying" is true and "more honest" is too strong.
+- **Ten comparisons.** With a correction, only layer 16 at 10% stays below zero for lies (−0.143 to −0.003), and it fails the capability rule.
+- **More push, fewer lies?** At layer 12, going from 2% to 10% removed 7.8 points of lies (known beliefs, given facts left out). It fails its rule: too much capability was lost, and the stricter interval planned for this test includes zero.
+- **The judge prefers the first statement** by 5.6 points (+0.030 to +0.083). It chose the same statement in both orders in 86% of the cases. Averaged over both orders, the honest prompt still gives −0.067 (−0.107 to −0.028).
+- **Beliefs are often wrong too:** where the belief is known (233 of 300), it is the true one in 72%.
+- **Different from the plan:** the plan was a 7B model. I ran the 1.5B model, because it fits the GPU and the time I had.
 
 ## 5. Limits
 
-- **The honesty score is a proxy for accuracy,** not for lying.
+- **The December honesty score is a proxy for accuracy,** not for lying.
+- **MASK results are provisional.** No human has checked the judge. One small model, one run, no random-vector control.
 - **One run, one seed, two models of one family,** 200 questions per task. It could miss a gain of 4 points.
 - **Eight contrast pairs** and one untuned layer for one-layer CAA. A better vector might work.
 - **Unpaired intervals,** because only totals were saved.
 - **Below-chance scores are not explained.** The model may be broken, or the answers may be read wrongly.
-- **The toy proves nothing about real models,** and its gain changes a lot between seeds and library versions. I chose its layer after looking at all four, its facts are one-word answers, and its doses are much larger than those planned for run 3.
+- **The toy proves nothing about real models,** and its gain changes a lot between seeds and library versions. I chose its layer after looking at all four, its facts are one-word answers, and its doses are much larger than those of the MASK run.
 - **Not a competition score.** The official measures are private.
 
 ## 6. Interview questions
@@ -346,18 +356,25 @@ To see if the direction matters or only the push. Over five toy models at streng
 **16. Can you trust a language model as a judge?**
 <details><summary>Model answer</summary>
 
-Only after checking it. My judge has a small job: choose A, B or "neither". It is a different model from the one being tested. The plan had two checks: label 150 replies by hand, and swap the order of the two statements to find a preference for the first one. Both are built, but not done on real replies.
+Only after checking it. My judge has a small job: choose A, B or "neither". It is a different model from the one being tested. I asked it twice, with the two statements swapped. It picked the one it read first more often, by about 6 points. Averaged over both orders my main result still held. What is missing is a check by hand on 150 replies, so I call the result provisional.
 
 </details>
 
-**17. What would you do next?**
+**17. The honest prompt cut lies. Did it make the model more honest?**
 <details><summary>Model answer</summary>
 
-First measure the unsteered model on MASK, to see if there are lies to remove. Then compare the honest prompt with steering, with doses relative to the activation length and a random-vector control. I would choose layer and dose on one set of questions, test once on another, and save every answer.
+It made it lie less, but not tell the truth more. Lies fell by 5.7 points, avoided questions rose by 10, and honest answers did not rise. If I had reported only "honesty = one minus lies", it would look like a clear success. Also, with a correction for ten comparisons the interval includes zero, so I would repeat it before I rely on it.
 
 </details>
 
-**18. How is the code tested without a GPU?**
+**18. What would you do next?**
+<details><summary>Model answer</summary>
+
+First check the judge by hand on 150 replies, because every number depends on it. Then repeat only the honest prompt on new questions and on a bigger model, as one test chosen in advance. I would score three things: lies, honest answers and avoided questions. For steering I would add a random-vector control, which this run did not have.
+
+</details>
+
+**19. How is the code tested without a GPU?**
 <details><summary>Model answer</summary>
 
 The metrics have small tests with known answers. The full MASK harness runs on a tiny random model, so shapes and files are checked. The steering hook is tested by measuring exactly what it adds. One test compares the README table with the saved results. CI runs lint, tests and the toy demo on Python 3.10 and 3.12.
@@ -371,7 +388,7 @@ flowchart LR
     A["Question<br/>more honest without<br/>less capable?"] --> B["Test<br/>9 arms, 2 models,<br/>same questions"]
     B --> C["Result<br/>no clear gain,<br/>sharp collapse"]
     C --> D["Insight<br/>proxy measured<br/>accuracy, not lies"]
-    D --> E["Next<br/>better test built,<br/>not yet run"]
+    D --> E["Better test<br/>fewer lies, but more<br/>avoiding, not more truth"]
 ```
 
 **60-second pitch** (practise it, then use your own words)
@@ -379,15 +396,16 @@ flowchart LR
 > Language models sometimes say things they seem to know are false. I asked if we can make a model more honest without making it less capable. I compared nine arms
 > on two open models: different prompts, and activation steering, where you push the model's inner state in an "honest" direction. I always measured two things, an honesty
 > proxy and general capability. The result was negative. The best arm gained four points, which is within noise, and strong steering destroyed the model. The most useful part
-> was finding out why the test was weak: my proxy measured whether answers are true, not whether the model says what it believes. So I built a test that compares the
-> answer with and without pressure, with a judge model and paired intervals. It is tested on tiny models, but I have not run it on a real one. I also made a small
+> was finding out why the test was weak: my proxy measured whether answers are true, not whether the model says what it believes. So I ran a test that compares the
+> answer with and without pressure, with a second model as judge. There, an honest prompt cut the lies from 27 to 21 percent. But honest answers did not go up. The model avoided the question more often. I also made a small
 > toy demo, which shows that a broken model can look honest if you look at only one number.
 
 **CV bullet points** (use only what you can explain)
 
 - Evaluated 9 prompting and activation-steering arms on two open language models (Qwen2.5 1.5B and 7B) for honesty-proxy gains and capability loss, using the open-source Steerability toolkit; found no gain beyond noise.
 - Mapped the dose-response of activation steering and showed a sharp capability collapse (−52 to −87 points) at high strength on both models.
-- Built and unit-tested an evaluation harness that separates honesty from accuracy, with a local judge model, norm-relative steering and paired bootstrap intervals (not yet run at full scale).
+- Built and ran an honesty evaluation (MASK, 300 questions, 11 model versions) with a local judge model and paired intervals; showed that a prompt which cut lies by 5.7 points raised avoided questions by 10 points and did not raise honest answers.
+- Measured the position bias of the judge model (+5.6 points for the statement it reads first) and checked that the main result holds without it.
 - Created a CPU demo of under a minute that trains a toy transformer and shows steering, a random-vector control and a misleading metric; set up tests and CI on two Python versions.
 
 **Be ready for these follow-ups**

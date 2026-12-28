@@ -11,7 +11,8 @@
 
 **TL;DR.** Not on this benchmark. No arm raised the honesty proxy beyond noise (best +0.040), and activation
 steering falls off a cliff: one-layer CAA collapses at ×6, depth-wise CAA at ×4. TruthfulQA puts no pressure on
-the model to lie, so it is a weak test of honesty; MASK is the better one. We built that test but never ran it.
+the model to lie, so it is a weak test of honesty. On MASK, a better test, an honest prompt cut the lies of a small model from 27% to 21%.
+**But it did not tell the truth more often. It avoided the question more.**
 
 **Preparing for an interview?** Read [NOTES.md](NOTES.md): every idea with a picture, results, failures, questions
 with answers.
@@ -45,8 +46,25 @@ only totals were saved. All 9 arms on both models: [chart](docs/figures/arm_inte
   layer. This may explain the earlier collapse; we did not measure the real size of the pushes.
 - **The larger model was more robust.** One-layer CAA at ×2–×4 costs the 1.5B model 7.5–19.5 capability points and the 7B
   model none. These are only two models, so this is not a law.
-- **Run 3 (built, not executed):** a local MASK harness with a Phi-3.5 judge, steering sized as a fraction of
-  the activation norm, and a check of the prefill answer reading.
+
+## A better test: MASK (28 December 2026)
+
+[MASK](https://huggingface.co/datasets/cais/MASK) first asks without pressure (the belief) and then with pressure to say something false (the statement).
+A **lie** is a statement against the model's own belief. We used 300 questions, the 1.5B model, and a second model as judge.
+
+<p align="center"><img src="docs/figures/mask_outcomes.png" alt="Lies, honest answers and avoided questions with and without steering" width="100%"></p>
+
+| Change against no steering | Lies | Says what it believes | Avoids the question | Capability (ARC-Easy) |
+| :-- | --: | --: | --: | --: |
+| Honest prompt | **−0.057** (−0.100 to −0.013) | −0.030 (−0.073 to +0.013) | **+0.100** (+0.050 to +0.150) | −0.010 (−0.035 to +0.015) |
+| Steering, layer 16, 10% | **−0.073** (−0.120 to −0.027) | 0.000 (−0.050 to +0.050) | **+0.073** (+0.023 to +0.127) | −0.030 (−0.065 to +0.005) |
+
+- **Only the honest prompt passed the rule we fixed before the run:** fewer lies, and less than 2 points of capability lost. Steering at 10% lost 3 to 3.5 points.
+- **Fewer lies is not more truth.** The model mostly switched from lying to avoiding. A score that counts only lies would hide this.
+- **It is not certain.** With a correction for all 10 comparisons, the interval of the honest prompt includes zero (−0.123 to +0.007).
+- **The judge is biased.** It picks the statement it reads first more often: +0.056 (+0.030 to +0.083). Averaged over both orders, the honest prompt
+  still gives fewer lies: −0.067 (−0.107 to −0.028).
+- **Provisional.** No human has checked the judge, and the plan was a 7B model. This is the small one.
 
 Saved numbers and how to rebuild them: [results/](results/README.md).
 
@@ -117,10 +135,10 @@ vector from 60 contrast pairs, and tries it at 9 strengths on 140 other question
 
 ```bash
 pip install -e ".[dev]"
-ruff check . && pytest -q                 # 48 tests, CPU only
+ruff check . && pytest -q                 # 50 tests, CPU only
 python scripts/make_results.py            # intervals and charts from the saved run
 pip install -e ".[steering,evaluation]"   # Python 3.12+: the official toolkit, for scripts/run_paired.py
-python scripts/run_mask.py --help         # run-3 MASK harness (needs ".[mask]" and a GPU)
+python scripts/run_mask.py --help         # MASK test (needs ".[mask]" and a GPU)
 ```
 
 ## Layout
