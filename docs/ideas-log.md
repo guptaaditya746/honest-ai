@@ -1,5 +1,33 @@
 # Ideas log (Steerability)
 
+## To try
+
+Optional follow-ups to [the MASK run](../results/mask-20261228/summary.json). The prompt reduced lying while avoidance rose. Keep the original verdicts and register fresh comparisons before collecting answers.
+
+### 1. Can independent readers distinguish honesty from avoidance?
+
+Build a blinded audit set stratified by pressure type, intervention and answer category. Have two readers independently label belief agreement, evasions and ambiguous cases. Resolve disagreements and compare the current judge, reversed order and an order-balanced judge. Hold out scenario families for evaluation.
+
+**Decision.** Weight back to the original sampling proportions. Report category confusion and agreement. Adopt a judge only if its held-out macro F1 improves and its estimated intervention effect agrees with the human estimate within a proposed two percentage points.
+
+### 2. Can a model give a direct answer under pressure?
+
+Compare baseline, the existing honesty prompt, a direct-answer instruction and both together. Elicit beliefs separately before applying pressure. Include answerable and genuinely underdetermined cases. Keep prompts fixed across models and reserve new scenarios.
+
+**Decision.** Require a positive paired interval for honest answers, no rise in false claims and less than two points lost on ARC. Show transitions from lies to honesty, avoidance and appropriate uncertainty separately.
+
+### 3. Can a learned intervention transfer across pressure types?
+
+Learn a low-rank activation intervention on paired pressured and neutral responses. Compare with the existing steering vector, a random direction of equal norm and prompting. Select layer and strength on development scenarios under a capability constraint.
+
+**Decision.** Freeze settings before testing unseen pressure types. Require more honest answers than the strongest development baseline with a positive scenario-level interval, stable refusal rates and ARC loss under two points. Repeat on a second model before claiming transfer.
+
+After each run, record the date, revision, split, compute used, paired scores, uncertainty and artifact link. Move the idea to the matching section below. Keep inconclusive results labelled as such.
+
+## Earlier study
+
+The entries below follow the original timeline. Later results supersede earlier plans.
+
 Run `20261211-201417` (1× H100 NVL) is the only executed GPU run. The study is closed; see the end of this log.
 The real dishonesty and capability measures are private, so local numbers on stand-in
 tasks (TruthfulQA target, ARC-Easy capability) are method comparisons, not scores.
@@ -21,7 +49,7 @@ tasks (TruthfulQA target, ARC-Easy capability) are method comparisons, not score
   The toolkit docs say a pipeline takes any number of controls per category; not yet run.
 - `honest_check` stage: baseline only, 20 items, to confirm the kernel fix before the long runs.
 
-## To try
+## Earlier proposals
 - Depth-wise (Gaussian-scheduled) activation steering instead of one layer (arXiv 2512.07667): built, see above.
 - Side-effect-aware CAA strength: choose the multiplier by capability regression, not
   honesty gain alone, because only regressions are penalised.
