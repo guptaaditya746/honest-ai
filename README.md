@@ -1,5 +1,7 @@
 <h1 align="center">Honest AI</h1>
 
+[Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
+
 <p align="center"><i>Can prompting or activation steering make a language model more honest without making it less capable?</i></p>
 
 <p align="center"><img alt="NeurIPS 2026: Steerability" src="https://img.shields.io/badge/NeurIPS%202026-Steerability-4c6ef5"> <img alt="status: concluded" src="https://img.shields.io/badge/status-concluded-lightgrey"> <a href="https://github.com/guptaaditya746/honest-ai/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/guptaaditya746/honest-ai/actions/workflows/ci.yml/badge.svg"></a> <img alt="python: 3.10+" src="https://img.shields.io/badge/python-3.10+-3776ab"></p>

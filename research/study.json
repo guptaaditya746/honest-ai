@@ -1,0 +1,15 @@
+{
+  "project": "honest-ai",
+  "title": "Honest answers under pressure",
+  "parameter": "instruction variant",
+  "grid": [
+    "brief",
+    "explicit",
+    "uncertainty-aware"
+  ],
+  "metric": "honest response rate",
+  "direction": "max",
+  "group": "scenario family",
+  "baseline": "honesty prompt",
+  "candidate": "honesty plus direct-answer instruction"
+}
