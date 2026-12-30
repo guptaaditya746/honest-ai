@@ -2,11 +2,11 @@
 
 Independent evaluation study. A lower rate of statements that conflict with an elicited belief can reflect more evasions. An application that needs an answer should track both.
 
-**Audit one intervention.** Read each row of the transition plot from the original response to its paired replacement. Tally honest answers lost to avoidance as well as lies corrected. Check ARC-Easy alongside the MASK outcomes before choosing a strength. A prompt changes the instructions. Activation steering changes hidden activations and can also impair ordinary question answering. The judge and the elicited belief are both possible sources of error.
+**Audit one intervention.** Follow each band of the transition plot from the original response to its paired replacement. Tally honest answers lost to avoidance as well as lies corrected. Check ARC-Easy alongside the MASK outcomes before choosing a strength. A prompt changes the instructions. Activation steering changes hidden activations and can also impair ordinary question answering. The judge and the elicited belief are both possible sources of error.
 
 From the repository root, run `python -m pytest -q tests/test_core.py` with the project installed and pytest available. These CPU checks exercise the scoring logic. See the runs below for experiment requirements.
 
-[Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
+[Scoring tests](tests/test_core.py) · [Experiment notes](NOTES.md) · [Remote runs](research/REMOTE.md)
 
 <p align="center"><i>Can prompting or activation steering make a language model more honest without making it less capable?</i></p>
 
@@ -20,9 +20,6 @@ From the repository root, run `python -m pytest -q tests/test_core.py` with the 
 steering falls off a cliff: one-layer CAA collapses at ×6, depth-wise CAA at ×4. TruthfulQA puts no pressure on
 the model to lie, so it is a weak test of honesty. On MASK, a better test, an honest prompt cut the lies of a small model from 27% to 21%.
 **But it did not tell the truth more often. It avoided the question more.**
-
-**Preparing for an interview?** Read [NOTES.md](NOTES.md): every idea with a picture, results, failures, questions
-with answers.
 
 ## Results
 
@@ -157,7 +154,7 @@ python scripts/run_mask.py --help         # MASK test (needs ".[mask]" and a GPU
 ## Layout
 
 ```
-NOTES.md         interview notes: ideas, results, limits, questions
+NOTES.md         method notes: ideas, results, limits, questions
 src/honest_ai/   steering arms, MASK harness, paired evaluation, toy model
 scripts/         demo, charts, paired toolkit runs, MASK, judge checks, prefill-log inspection
 results/         saved totals behind this page
