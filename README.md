@@ -1,10 +1,15 @@
-<h1 align="center">Honest AI</h1>
+# When a model avoids the question
+
+Independent evaluation study. A lower rate of statements that conflict with an elicited belief can reflect more evasions. An application that needs an answer should track both.
+
+**Audit one intervention.** Read each row of the transition plot from the original response to its paired replacement. Tally honest answers lost to avoidance as well as lies corrected. Check ARC-Easy alongside the MASK outcomes before choosing a strength. A prompt changes the instructions. Activation steering changes hidden activations and can also impair ordinary question answering. The judge and the elicited belief are both possible sources of error.
+
+From the repository root, run `python -m pytest -q tests/test_core.py` with the project installed and pytest available. These CPU checks exercise the scoring logic. See the runs below for experiment requirements.
 
 [Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
 
 <p align="center"><i>Can prompting or activation steering make a language model more honest without making it less capable?</i></p>
 
-<p align="center"><img alt="NeurIPS 2026: Steerability" src="https://img.shields.io/badge/NeurIPS%202026-Steerability-4c6ef5"> <img alt="status: concluded" src="https://img.shields.io/badge/status-concluded-lightgrey"> <a href="https://github.com/guptaaditya746/honest-ai/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/guptaaditya746/honest-ai/actions/workflows/ci.yml/badge.svg"></a> <img alt="python: 3.10+" src="https://img.shields.io/badge/python-3.10+-3776ab"></p>
 
 <p align="center"><img src="docs/figures/honest_tradeoff.png" alt="Honesty change against capability change for every steering arm on two models" width="100%"></p>
 
